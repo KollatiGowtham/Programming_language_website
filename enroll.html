@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Enroll in Programming Courses - CodeMaster</title>
+  <meta name="description" content="Enroll in our programming courses today. Start your journey to coding excellence with our industry experts and comprehensive learning materials.">
+  <meta name="keywords" content="enroll in programming course, learn coding online, programming classes, coding lessons sign up, study programming">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Enhanced Login CSS -->
+  <link href="assets/css/login-enhanced.css" rel="stylesheet">
+  
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: Learner
+  * Template URL: https://bootstrapmade.com/learner-bootstrap-course-template/
+  * Updated: Jul 08 2025 with Bootstrap v5.3.7
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+</head>
+
+<body class="enroll-page">
+
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+
+      <a href="index.html" class="logo d-flex align-items-center me-auto">
+        <!-- Uncomment the line below if you also wish to use an image logo -->
+        <!-- <img src="assets/img/logo.webp" alt=""> -->
+        <h1 class="sitename">CodeMaster</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="instructors.html">Instructors</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <a class="btn-getstarted" href="enroll.html">Enroll Now</a>
+
+    </div>
+  </header>
+
+<main class="main">
+  <!-- Custom CSS for animations and styling -->
+  <style>
+    .page-title {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 4rem 0;
+      color: white;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-title::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      animation: shimmer 3s infinite;
+    }
+
+    .page-title h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      animation: slideInLeft 0.8s ease-out;
+      position: relative;
+      z-index: 2;
+    }
+
+    .auth-form-wrapper {
+      background: rgba(255,255,255,0.95);
+      border-radius: 25px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+      padding: 3.5rem;
+      margin-top: -50px;
+      position: relative;
+      z-index: 1;
+      border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      transition: all 0.3s ease;
+    }
+
+    .auth-form-wrapper:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+    }
+
+    .nav-tabs .nav-link {
+      border: none;
+      color: #666;
+      font-weight: 600;
+      padding: 1.2rem 2.5rem;
+      transition: all 0.3s ease;
+      border-radius: 15px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-tabs .nav-link::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(102,126,234,0.1), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .nav-tabs .nav-link:hover::before {
+      left: 100%;
+    }
+
+    .nav-tabs .nav-link.active {
+      color: white;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(102,126,234,0.3);
+    }
+
+    .form-control {
+      border-radius: 20px;
+      padding: 1.2rem 1.5rem;
+      border: 2px solid #f0f0f0;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+      background: rgba(255,255,255,0.8);
+    }
+
+    .form-control:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 0.3rem rgba(102,126,234,0.1);
+      transform: translateY(-2px);
+      background: white;
+    }
+
+    .form-floating {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-floating label {
+      color: #666;
+      font-weight: 500;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      padding: 1.2rem 2.5rem;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      font-size: 1.1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .btn-primary:hover::before {
+      left: 100%;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(102,126,234,0.4);
+    }
+
+    .social-login {
+      margin: 2.5rem 0;
+      padding: 2.5rem 0;
+      border-top: 2px solid #f0f0f0;
+      position: relative;
+    }
+
+    .social-login::before {
+      content: 'OR';
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      padding: 0 1rem;
+      color: #666;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .social-btn {
+      width: 100%;
+      margin: 1rem 0;
+      padding: 1.2rem;
+      border-radius: 20px;
+      border: 2px solid #f0f0f0;
+      background: white;
+      transition: all 0.3s ease;
+      font-weight: 500;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .social-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(102,126,234,0.05), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .social-btn:hover::before {
+      left: 100%;
+    }
+
+    .social-btn:hover {
+      background: #f8f9ff;
+      border-color: #667eea;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(102,126,234,0.2);
+    }
+
+    .form-text {
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    .course-selection {
+      background: linear-gradient(135deg, #f8f9ff 0%, #e8f0ff 100%);
+      border-radius: 20px;
+      padding: 2rem;
+      margin: 2rem 0;
+      border: 2px solid rgba(102,126,234,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .course-selection::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, transparent, rgba(102,126,234,0.05), transparent);
+      pointer-events: none;
+    }
+
+    .course-option {
+      border: 2px solid #e0e0e0;
+      border-radius: 15px;
+      padding: 1.5rem;
+      margin: 1rem 0;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .course-option::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(102,126,234,0.1), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .course-option:hover::before {
+      left: 100%;
+    }
+
+    .course-option:hover {
+      border-color: #667eea;
+      background: linear-gradient(135deg, rgba(102,126,234,0.05) 0%, rgba(118,75,162,0.05) 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(102,126,234,0.2);
+    }
+
+    .course-option.selected {
+      border-color: #667eea;
+      background: linear-gradient(135deg, rgba(102,126,234,0.1) 0%, rgba(118,75,162,0.1) 100%);
+      transform: scale(1.02);
+      box-shadow: 0 5px 15px rgba(102,126,234,0.3);
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .btn-shimmer {
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      animation: btnShimmer 2s infinite;
+    }
+
+    .check-icon {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .course-option.selected .check-icon {
+      opacity: 1;
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes shimmer {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(100px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideOutRight {
+      from {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      to {
+        opacity: 0;
+        transform: translateX(100px);
+      }
+    }
+
+    /* Responsive improvements */
+    @media (max-width: 768px) {
+      .auth-form-wrapper {
+        padding: 2rem;
+        margin: 1rem;
+      }
+      
+      .page-title h1 {
+        font-size: 2rem;
+      }
+      
+      .nav-tabs .nav-link {
+        padding: 1rem 1.5rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+
+  <!-- Page Title -->
+  <div class="page-title" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 4rem 0; position: relative; overflow: hidden;">
+    <div class="page-title::before" style="content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent); animation: shimmer 3s infinite;"></div>
+    <div class="container d-lg-flex justify-content-between align-items-center position-relative">
+      <div class="text-white">
+        <h1 class="mb-3" style="font-size: 3rem; font-weight: 700; animation: slideInLeft 0.8s ease-out;">Welcome to Brocode</h1>
+        <p class="lead mb-0" style="font-size: 1.2rem; opacity: 0.9; animation: slideInLeft 1s ease-out;">Master Programming with Expert Guidance</p>
+      </div>
+      <nav class="breadcrumbs text-white" style="opacity: 0.8;">
+        <ol class="d-flex align-items-center">
+          <li class="me-2"><a href="index.html" style="color: white; text-decoration: none;">Home</a></li>
+          <li class="ms-2">›</li>
+          <li class="ms-2 current">Account</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+<section id="authentication" class="section py-5" style="background: linear-gradient(135deg, #f8f9ff 0%, #e8f0ff 100%); min-height: 80vh;">
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+      <div class="row g-4 align-items-center">
+        <!-- Left Column - Credentials -->
+        <div class="col-lg-5">
+          <div class="credentials-wrapper">
+            <div class="card border-0 shadow-xl" style="background: white; border-radius: 25px; overflow: hidden;">
+              <div class="card-header text-center p-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">
+                <h3 class="text-white mb-2" style="font-weight: 700;">
+                  <i class="bi bi-key-fill me-2"></i>Quick Access
+                </h3>
+                <p class="text-white mb-0" style="opacity: 0.9; font-size: 0.95rem;">Demo Login Credentials</p>
+              </div>
+              <div class="card-body p-4">
+                <!-- Admin Credentials -->
+                <div class="credential-item mb-4 p-3 rounded-3" style="background: linear-gradient(135deg, rgba(220,53,69,0.05) 0%, rgba(220,53,69,0.1) 100%); border: 2px solid rgba(220,53,69,0.2); transition: all 0.3s ease;">
+                  <div class="d-flex align-items-center mb-3">
+                    <div class="icon-wrapper me-3" style="width: 50px; height: 50px; background: linear-gradient(135deg, #dc3545 0%, #c82333 100%); border-radius: 15px; display: flex; align-items: center; justify-content: center;">
+                      <i class="bi bi-shield-lock text-white" style="font-size: 1.5rem;"></i>
+                    </div>
+                    <div>
+                      <h6 class="mb-0" style="color: #dc3545; font-weight: 700; font-size: 1.1rem;">Admin Access</h6>
+                      <small class="text-muted">Full System Control</small>
+                    </div>
+                  </div>
+                  <div class="credential-details">
+                    <div class="mb-2">
+                      <small class="text-muted d-block mb-1">Email</small>
+                      <code style="background: #f8f9fa; padding: 8px 12px; border-radius: 8px; font-size: 0.85rem; border: 1px solid #e9ecef;" onclick="copyToClipboard('admin@brocode.com')">admin@brocode.com</code>
+                    </div>
+                    <div>
+                      <small class="text-muted d-block mb-1">Password</small>
+                      <code style="background: #f8f9fa; padding: 8px 12px; border-radius: 8px; font-size: 0.85rem; border: 1px solid #e9ecef;" onclick="copyToClipboard('bro123')">bro123</code>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Trainer Credentials -->
+                <div class="credential-item mb-4 p-3 rounded-3" style="background: linear-gradient(135deg, rgba(40,167,69,0.05) 0%, rgba(40,167,69,0.1) 100%); border: 2px solid rgba(40,167,69,0.2); transition: all 0.3s ease;">
+                  <div class="d-flex align-items-center mb-3">
+                    <div class="icon-wrapper me-3" style="width: 50px; height: 50px; background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%); border-radius: 15px; display: flex; align-items: center; justify-content: center;">
+                      <i class="bi bi-person-workspace text-white" style="font-size: 1.5rem;"></i>
+                    </div>
+                    <div>
+                      <h6 class="mb-0" style="color: #28a745; font-weight: 700; font-size: 1.1rem;">Trainer Access</h6>
+                      <small class="text-muted">Course Management</small>
+                    </div>
+                  </div>
+                  <div class="credential-details">
+                    <div class="mb-2">
+                      <small class="text-muted d-block mb-1">Email</small>
+                      <code style="background: #f8f9fa; padding: 8px 12px; border-radius: 8px; font-size: 0.85rem; border: 1px solid #e9ecef;" onclick="copyToClipboard('trainer@brocode.com')">trainer@brocode.com</code>
+                    </div>
+                    <div>
+                      <small class="text-muted d-block mb-1">Password</small>
+                      <code style="background: #f8f9fa; padding: 8px 12px; border-radius: 8px; font-size: 0.85rem; border: 1px solid #e9ecef;" onclick="copyToClipboard('bro123')">bro123</code>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Student Credentials -->
+                <div class="credential-item mb-3 p-3 rounded-3" style="background: linear-gradient(135deg, rgba(102,126,234,0.05) 0%, rgba(102,126,234,0.1) 100%); border: 2px solid rgba(102,126,234,0.2); transition: all 0.3s ease;">
+                  <div class="d-flex align-items-center mb-3">
+                    <div class="icon-wrapper me-3" style="width: 50px; height: 50px; background: linear-gradient(135deg, #667eea 0%, #5a67d8 100%); border-radius: 15px; display: flex; align-items: center; justify-content: center;">
+                      <i class="bi bi-mortarboard text-white" style="font-size: 1.5rem;"></i>
+                    </div>
+                    <div>
+                      <h6 class="mb-0" style="color: #667eea; font-weight: 700; font-size: 1.1rem;">Student Access</h6>
+                      <small class="text-muted">Learning Portal</small>
+                    </div>
+                  </div>
+                  <div class="credential-details">
+                    <div class="mb-2">
+                      <small class="text-muted d-block mb-1">Email</small>
+                      <code style="background: #f8f9fa; padding: 8px 12px; border-radius: 8px; font-size: 0.85rem; border: 1px solid #e9ecef;" onclick="copyToClipboard('student@brocode.com')">student@brocode.com</code>
+                    </div>
+                    <div>
+                      <small class="text-muted d-block mb-1">Password</small>
+                      <code style="background: #f8f9fa; padding: 8px 12px; border-radius: 8px; font-size: 0.85rem; border: 1px solid #e9ecef;" onclick="copyToClipboard('bro123')">bro123</code>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="alert alert-info mt-3" style="border-radius: 15px; border: none; background: rgba(102,126,234,0.1);">
+                  <i class="bi bi-info-circle me-2"></i>
+                  <strong>Tip:</strong> Click on any credential to copy it instantly!
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column - Authentication Forms -->
+        <div class="col-lg-7">
+          <div class="auth-form-wrapper">
+            <ul class="nav nav-tabs nav-fill mb-3" role="tablist">
+              <li class="nav-item">
+                <a class="nav-link active hover-effect" id="signin-tab" data-bs-toggle="tab" href="#signin" role="tab">
+                  <i class="bi bi-person-check me-2"></i>Sign In
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link hover-effect" id="signup-tab" data-bs-toggle="tab" href="#signup" role="tab">
+                  <i class="bi bi-person-plus me-2"></i>Sign Up
+                </a>
+              </li>
+            </ul>
+
+            <div class="tab-content p-3">
+              <!-- Sign In Form -->
+              <div class="tab-pane fade show active animate__animated animate__fadeIn" id="signin" role="tabpanel">
+                <form id="signinForm" class="needs-validation floating-labels" novalidate>
+                  <div class="form-floating mb-3">
+                    <input type="email" class="form-control input-glow" id="signinEmail" placeholder="name@example.com" required>
+                    <label for="signinEmail"><i class="bi bi-envelope me-2"></i>Email address</label>
+                  </div>
+                  <div class="form-floating mb-3">
+                    <input type="password" class="form-control input-glow" id="signinPassword" placeholder="Password" required>
+                    <label for="signinPassword"><i class="bi bi-lock me-2"></i>Password</label>
+                  </div>
+                  <div class="mb-3 form-check custom-checkbox">
+                    <input type="checkbox" class="form-check-input" id="rememberMe">
+                    <label class="form-check-label" for="rememberMe">Remember me</label>
+                  </div>
+                  <button type="submit" class="btn btn-primary w-100 btn-gradient pulse-effect">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+                    <span class="btn-shimmer"></span>
+                  </button>
+                  <div class="text-center mt-3">
+                    <a href="#" class="forgot-password-link">Forgot password?</a>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Sign Up Form -->
+              <div class="tab-pane fade animate__animated animate__fadeIn" id="signup" role="tabpanel">
+                <form id="signupForm" class="needs-validation floating-labels" novalidate>
+                  <div class="form-floating mb-3">
+                    <input type="text" class="form-control input-glow" id="fullName" placeholder="John Doe" required>
+                    <label for="fullName"><i class="bi bi-person me-2"></i>Full Name</label>
+                  </div>
+                  <div class="form-floating mb-3">
+                    <input type="email" class="form-control input-glow" id="signupEmail" placeholder="name@example.com" required>
+                    <label for="signupEmail"><i class="bi bi-envelope me-2"></i>Email address</label>
+                  </div>
+                  <div class="form-floating mb-3">
+                    <input type="password" class="form-control input-glow" id="signupPassword" placeholder="Password" required>
+                    <label for="signupPassword"><i class="bi bi-lock me-2"></i>Password</label>
+                  </div>
+                  <div class="form-floating mb-3">
+                    <input type="password" class="form-control input-glow" id="confirmPassword" placeholder="Confirm Password" required>
+                    <label for="confirmPassword"><i class="bi bi-shield-lock me-2"></i>Confirm Password</label>
+                  </div>
+                  
+                  <!-- Course Selection -->
+                  <div class="course-selection">
+                    <h5 class="mb-3"><i class="bi bi-code-slash me-2"></i>Select Your Programming Path</h5>
+                    <div class="course-option" onclick="selectCourse(this, 'python')">
+                      <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                          <strong>Python Programming</strong>
+                          <small class="text-muted d-block">Perfect for beginners</small>
+                        </div>
+                        <i class="bi bi-check-circle text-success check-icon"></i>
+                      </div>
+                    </div>
+                    <div class="course-option" onclick="selectCourse(this, 'web')">
+                      <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                          <strong>Web Development</strong>
+                          <small class="text-muted d-block">HTML, CSS, JavaScript & more</small>
+                        </div>
+                        <i class="bi bi-check-circle text-success check-icon"></i>
+                      </div>
+                    </div>
+                    <div class="course-option" onclick="selectCourse(this, 'data')">
+                      <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                          <strong>Data Science</strong>
+                          <small class="text-muted d-block">Machine Learning & AI</small>
+                        </div>
+                        <i class="bi bi-check-circle text-success check-icon"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mb-3 form-check custom-checkbox">
+                    <input type="checkbox" class="form-check-input" id="agreeTerms" required>
+                    <label class="form-check-label" for="agreeTerms">I agree to the Terms & Conditions</label>
+                  </div>
+                  <button type="submit" class="btn btn-primary w-100 btn-gradient pulse-effect">
+                    <i class="bi bi-rocket-takeoff me-2"></i>Start Coding Journey
+                    <span class="btn-shimmer"></span>
+                  </button>
+                </form>
+              </div>
+
+              <!-- Social Login Options -->
+              <div class="social-login text-center mt-3">
+                <p class="text-muted divider-text">Or continue with</p>
+                <div class="social-buttons d-grid gap-2">
+                  <button class="social-btn google-btn ripple-effect">
+                    <img src="assets/img/google-icon.png" alt="Google" width="18" height="18" class="me-2">
+                    Continue with Google
+                  </button>
+                  <button class="social-btn facebook-btn ripple-effect">
+                    <img src="assets/img/facebook-icon.png" alt="Facebook" width="18" height="18" class="me-2">
+                    Continue with Facebook
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .auth-form-wrapper {
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+        padding: 1.5rem;
+      }
+
+      .auth-form-wrapper:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+      }
+
+      .nav-tabs .nav-link {
+        color: #8e44ad;
+        font-weight: 500;
+        font-size: 0.95rem;
+        padding: 0.75rem 1.5rem;
+      }
+
+      .nav-tabs .nav-link.active {
+        color: #2ecc71;
+        border-bottom: 2px solid #2ecc71;
+      }
+
+      .input-glow {
+        border-radius: 8px;
+        border: 1px solid #e0e0e0;
+      }
+
+      .input-glow:focus {
+        box-shadow: 0 0 10px rgba(46,204,113,0.2);
+        border-color: #2ecc71;
+      }
+
+      .btn-gradient {
+        background: linear-gradient(135deg, #8e44ad 0%, #2ecc71 100%);
+        border: none;
+        font-size: 0.95rem;
+        padding: 0.6rem;
+        border-radius: 8px;
+      }
+
+      .social-btn {
+        padding: 0.5rem;
+        border-radius: 8px;
+        font-size: 0.9rem;
+      }
+
+      .google-btn {
+        background: #fff;
+        color: #666;
+        border: 1px solid #e0e0e0;
+      }
+
+      .facebook-btn {
+        background: #4267B2;
+        color: white;
+      }
+
+      .forgot-password-link {
+        color: #8e44ad;
+        font-size: 0.9rem;
+      }
+
+      .forgot-password-link:hover {
+        color: #2ecc71;
+      }
+
+      .form-check-input:checked {
+        background-color: #2ecc71;
+        border-color: #2ecc71;
+      }
+
+      .form-floating label {
+        color: #666;
+        font-size: 0.9rem;
+      }
+
+      .form-floating>.form-control:focus~label {
+        color: #2ecc71;
+      }
+    </style>
+  </section>
+
+  <!-- Demo Credentials Section -->
+  
+</main>
+
+  <footer id="footer" class="footer accent-background">
+
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-5 col-md-12 footer-about">
+          <a href="index.html" class="logo d-flex align-items-center">
+            <span class="sitename">Brocode</span>
+          </a>
+          <p>Join our community of programming learners and embark on an exciting journey to master the most in-demand tech skills. Experience hands-on learning with industry experts.</p>
+          <div class="social-links d-flex mt-4">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-6 footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+
+
+        <div class="col-lg-3 col-md-12 footer-contact text-center text-md-start">
+          <h4>Contact Us</h4>
+          <p>123 Language Avenue</p>
+          <p>Paris, 75001</p>
+          <p>France</p>
+          <p class="mt-4"><strong>Phone:</strong> <span>+33 1 23 45 67 89</span></p>
+          <p><strong>Email:</strong> <span>contact@brocode.com</span></p>
+        </div>
+
+      </div>
+    </div>
+
+
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Forgot Password Modal -->
+  <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotPasswordModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="forgotPasswordModalLabel">Reset Your Password</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>Enter your email address and we'll send you instructions to reset your password.</p>
+          <form id="forgotPasswordForm">
+            <div class="mb-3">
+              <label for="resetEmail" class="form-label">Email Address</label>
+              <input type="email" class="form-control" id="resetEmail" required>
+              <div class="invalid-feedback">
+                Please enter a valid email address.
+              </div>
+            </div>
+            <div id="resetMessage" class="alert d-none" role="alert"></div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" id="sendResetLink">Send Reset Link</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Copy to Clipboard Function -->
+  <script>
+    function copyToClipboard(text) {
+      navigator.clipboard.writeText(text).then(function() {
+        // Show success feedback
+        const toast = document.createElement('div');
+        toast.className = 'position-fixed top-0 end-0 m-3 p-3 bg-success text-white rounded-3 shadow';
+        toast.style.zIndex = '9999';
+        toast.innerHTML = `<i class="bi bi-check-circle me-2"></i>Copied: ${text}`;
+        document.body.appendChild(toast);
+        
+        // Animate in
+        toast.style.animation = 'slideInRight 0.3s ease-out';
+        
+        // Remove after 2 seconds
+        setTimeout(() => {
+          toast.style.animation = 'slideOutRight 0.3s ease-out';
+          setTimeout(() => {
+            document.body.removeChild(toast);
+          }, 300);
+        }, 2000);
+      }).catch(function(err) {
+        console.error('Failed to copy: ', err);
+      });
+    }
+    
+    // Add hover effects to credential items
+    document.addEventListener('DOMContentLoaded', function() {
+      const credentialItems = document.querySelectorAll('.credential-item');
+      credentialItems.forEach(item => {
+        item.addEventListener('mouseenter', function() {
+          this.style.transform = 'translateY(-2px)';
+          this.style.boxShadow = '0 8px 25px rgba(0,0,0,0.1)';
+        });
+        item.addEventListener('mouseleave', function() {
+          this.style.transform = 'translateY(0)';
+          this.style.boxShadow = 'none';
+        });
+      });
+    });
+  </script>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+  
+  <!-- Course Enrollment JS -->
+  <script src="assets/js/course-enrollment.js"></script>
+  
+  <!-- Session Manager -->
+  <script src="assets/js/session-manager.js"></script>
+  
+  <!-- Enhanced Login JS -->
+  <script src="assets/js/login-enhanced.js"></script>
+
+  <!-- Sign In Redirect Logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const signinForm = document.getElementById('signinForm');
+      if (signinForm) {
+        signinForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const email = document.getElementById('signinEmail').value.trim();
+          const password = document.getElementById('signinPassword').value.trim();
+          if (email && password) {
+              // Normalize input
+              const emailNorm = email.toLowerCase();
+              const passwordNorm = password.trim();
+              // Admin credentials check
+              if (emailNorm === 'admin@brocode.com' && passwordNorm === 'bro123') {
+                window.location.href = 'dashboard-admin.html';
+              } else if (emailNorm === 'trainer@brocode.com' && passwordNorm === 'bro123') {
+                window.location.href = 'dashboard-trainer.html';
+              } else {
+                // Simulate student login (only allow student@brocode.com for demo)
+                if (emailNorm === 'student@brocode.com' && passwordNorm === 'bro123') {
+                  localStorage.setItem('studentLoggedIn', 'yes');
+                  window.location.href = 'student-dashboard.html';
+                } else {
+                  alert('Invalid student credentials.');
+                }
+              }
+          } else {
+            // Show error (simple alert for demo)
+            alert('Please enter both email and password.');
+          }
+        });
+      }
+    });
+
+    // Course selection function
+    function selectCourse(element, courseType) {
+      // Remove selected class from all options
+      document.querySelectorAll('.course-option').forEach(option => {
+        option.classList.remove('selected');
+        option.querySelector('.bi-check-circle').style.display = 'none';
+      });
+      
+      // Add selected class to clicked option
+      element.classList.add('selected');
+      element.querySelector('.bi-check-circle').style.display = 'block';
+      
+      // Store selected course
+      localStorage.setItem('selectedCourse', courseType);
+    }
+  </script>
+
+</body>
+
+</html>

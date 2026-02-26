@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Brocode Academy - Learn Programming Online</title>
+  <meta name="description" content="Master programming with our structured coding courses. From beginner to advanced levels, learn Python, JavaScript, Java, and more with expert instructors through hands-on projects.">
+  <meta name="keywords" content="learn programming, coding courses, programming languages, online coding classes, python tutorial, javascript course, java programming, web development, software engineering">
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+</head>
+<body class="index-page">
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+      <a href="index.html" class="logo d-flex align-items-center me-auto">
+        <!-- Uncomment the line below if you also wish to use an image logo -->
+        <!-- <img src="assets/img/logo.webp" alt=""> -->
+        <h1 class="sitename">Brocode</h1>
+      </a>
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="instructors.html">Instructors</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <a class="btn-getstarted" href="enroll.html">Enroll Now</a>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+<!-- Courses Hero Section -->
+<section id="hero" class="hero-section">
+  <!-- Video Background -->
+  <div class="video-background">
+    <video autoplay muted loop playsinline class="hero-video">
+      <source src="assets/img/vid.mp4" type="video/mp4">
+          <p class="video-text"><strong>Experience French Culture</strong></p>
+      <!-- Fallback for browsers that don't support video -->
+      <img src="assets/img/world_map.jpg" alt="French Global Impact" class="video-fallback">
+    </video>
+
+  </div>
+  
+  <!-- Overlay for better text readability -->
+  <div class="video-overlay"></div>
+  
+  <!-- Hero Content -->
+  <div class="hero-content">
+    <div class="content-wrapper">
+      <h1 class="main-title">
+        Master <span class="highlight">Programming</span> with Confidence
+      </h1>
+      <p class="subtitle">
+        Transform your coding skills with expert instruction
+      </p>
+      <div class="cta-buttons">
+        <a href="enroll.html" class="btn btn-primary">
+          Start Learning Now
+        </a>
+        <a href="#advantages" class="btn btn-outline">
+          Explore Benefits
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      text-align: left;
+      color: #ffffff;
+      width: 100%;
+    }
+
+    .content-wrapper {
+      max-width: 600px;
+      margin-left: 10%;
+      padding: 20px;
+    }
+
+    .main-title {
+      font-size: 4.5rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      color: #ffffff;
+      line-height: 1.2;
+      text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+      letter-spacing: -1px;
+    }
+
+    .subtitle {
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: #f7f5e6;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      font-size: 1.3rem;
+      padding: 18px 35px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    /* Mobile Responsive Styles */
+    @media (max-width: 768px) {
+      .content-wrapper {
+        margin: 0 auto;
+        text-align: center;
+        padding: 10px;
+        max-width: 90%;
+      }
+
+      .main-title {
+        font-size: 2.2rem;
+        margin-bottom: 1rem;
+        line-height: 1.1;
+      }
+
+      .subtitle {
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .btn {
+        font-size: 1rem;
+        padding: 12px 20px;
+        display: block;
+        width: 100%;
+        margin-bottom: 10px;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      /* Ensure video plays on mobile */
+      .hero-video {
+        display: block !important;
+        object-fit: cover;
+      }
+
+      /* Reduce hero section height on mobile for better video visibility */
+      .hero-section {
+        height: 70vh;
+        min-height: 500px;
+      }
+
+      /* Improve overlay for better text readability on mobile */
+      .video-overlay {
+        background: rgba(0, 0, 0, 0.7);
+      }
+    }
+
+    /* Tablet Responsive Styles */
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .main-title {
+        font-size: 3.5rem;
+      }
+
+      .subtitle {
+        font-size: 1.8rem;
+      }
+
+      .btn {
+        font-size: 1.2rem;
+        padding: 16px 30px;
+      }
+    }
+
+    /* Small Mobile Responsive Styles */
+    @media (max-width: 480px) {
+      .main-title {
+        font-size: 1.8rem;
+      }
+
+      .subtitle {
+        font-size: 1.1rem;
+      }
+
+      .hero-section {
+        height: 60vh;
+        min-height: 400px;
+      }
+
+      .content-wrapper {
+        padding: 5px;
+      }
+    }
+  </style>
+
+  <style>
+    .hero-section {
+      height: 100vh;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .video-background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .hero-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .video-fallback {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: none;
+    }
+
+    .video-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      text-align: left;
+      color: #ffffff;
+      width: 100%;
+    }
+
+    .content-wrapper {
+      max-width: 600px;
+      margin-left: 10%;
+      padding: 20px;
+    }
+
+    .main-title {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .highlight {
+      color: #ff6b6b;
+    }
+
+    .subtitle {
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: #e0e0e0;
+      margin-bottom: 2rem;
+    }
+
+    .feature-list {
+      margin-bottom: 2rem;
+    }
+
+    .feature-list p {
+      font-size: 1.2rem;
+      margin-bottom: 0.8rem;
+      color: #f0f0f0;
+    }
+
+    .accent {
+      color: gold;
+      font-weight: 700;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .btn {
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-size: 1.1rem;
+    }
+
+    .btn-primary {
+      background-color: #ff6b6b;
+      color: white;
+      border: none;
+    }
+
+    .btn-outline {
+      border: 2px solid #ff6b6b;
+      color: #ff6b6b;
+      background: transparent;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(255, 107, 107, 0.3);
+    }
+
+    .btn-primary:hover {
+      background-color: #ff5252;
+    }
+
+    .btn-outline:hover {
+      background-color: #ff6b6b;
+      color: white;
+    }
+
+    @media (max-width: 768px) {
+      .content-wrapper {
+        margin-left: 0;
+        padding: 10px;
+        max-width: 90%;
+      }
+
+      .main-title {
+        font-size: 2.2rem;
+        margin-bottom: 1rem;
+      }
+
+      .subtitle {
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .feature-list p {
+        font-size: 1rem;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+        padding: 12px 20px;
+        font-size: 1rem;
+      }
+    }
+  </style>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const video = document.querySelector('.hero-video');
+      const fallback = document.querySelector('.video-fallback');
+      
+      if (video) {
+        video.classList.add('loading');
+        
+        video.addEventListener('loadeddata', function() {
+          video.classList.remove('loading');
+          video.classList.add('loaded');
+        });
+        
+        video.addEventListener('error', function() {
+          video.style.display = 'none';
+          if (fallback) {
+            fallback.style.display = 'block';
+          }
+        });
+        
+        // Video should play on mobile - removed the hiding logic
+        // The video will now play on all devices including mobile
+      }
+    });
+  </script>
+</section>
+    <!-- Featured Courses Section -->
+    
+<!-- Advantages Section -->
+<section id="advantages" class="advantages section">
+  <!-- Section Title -->
+  <div class="container section-title" data-aos="zoom-in">
+    <h2 class="text-gradient">Why Learn Programming?</h2>
+    <p class="fade-in-upx" style="color: #333333;">Discover the countless benefits of mastering programming languages</p>
+  </div>
+  <div class="container">
+    <div class="advantages-grid">
+      <!-- First Row -->
+      <div class="advantage-item" data-aos="flip-up" data-aos-duration="2000">
+        <div class="advantage-card hoverable">
+          <div class="icon-wrapper">
+            <i class="bi bi-translate pulse"></i>
+          </div>
+          <h3 class="slide-up">Universal Language</h3>
+          <p class="fade-in">Programming is spoken by millions of developers worldwide and is the foundation of modern technology and innovation.</p>
+        </div>
+      </div>
+
+      <div class="advantage-item" data-aos="flip-up" data-aos-duration="1000" data-aos-delay="300">
+        <div class="advantage-card hoverable">
+          <div class="icon-wrapper">
+            <i class="bi bi-briefcase pulse"></i>
+          </div>
+          <h3 class="slide-up">Career Growth</h3>
+          <p class="fade-in">Enhance your career prospects in tech companies, startups, and multinational corporations with high-demand programming skills.</p>
+        </div>
+      </div>
+
+      <div class="advantage-item" data-aos="flip-up" data-aos-duration="1000" data-aos-delay="300">
+        <div class="advantage-card hoverable">
+          <div class="icon-wrapper">
+            <i class="bi bi-palette pulse"></i>
+          </div>
+          <h3 class="slide-up">Innovation & Creativity</h3>
+          <p class="fade-in">Build amazing applications, solve real-world problems, and bring your creative ideas to life through code.</p>
+        </div>
+      </div>
+
+      <!-- Second Row -->
+      <div class="advantage-item" data-aos="flip-up" data-aos-duration="1000" data-aos-delay="300">
+        <div class="advantage-card hoverable">
+          <div class="icon-wrapper">
+            <i class="bi bi-mortarboard pulse"></i>
+          </div>
+          <h3 class="slide-up">Problem Solving</h3>
+          <p class="fade-in">Develop critical thinking and logical reasoning skills that are valuable in every aspect of life and career.</p>
+        </div>
+      </div>
+
+      <div class="advantage-item" data-aos="flip-up" data-aos-duration="1000" data-aos-delay="300">
+        <div class="advantage-card hoverable">
+          <div class="icon-wrapper">
+            <i class="bi bi-globe-europe-africa pulse"></i>
+          </div>
+          <h3 class="slide-up">Global Community</h3>
+          <p class="fade-in">Connect with developers worldwide and collaborate on open-source projects and innovative solutions.</p>
+        </div>
+      </div>
+
+      <div class="advantage-item" data-aos="flip-up" data-aos-duration="1000" data-aos-delay="300">
+        <div class="advantage-card hoverable">
+          <div class="icon-wrapper">
+            <i class="bi bi-airplane pulse"></i>
+          </div>
+          <h3 class="slide-up">Remote Work</h3>
+          <p class="fade-in">Work from anywhere in the world with flexible remote opportunities in the growing tech industry.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-5" data-aos="zoom-in" data-aos-delay="900">
+      <a href="courses.html" class="btn btn-primary btn-glow">Start Programming Today</a>
+    </div>
+  </div>
+
+  <style>
+    .advantages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 2rem;
+      padding: 2rem 0;
+    }
+
+    @media (max-width: 992px) {
+      .advantages-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .advantages-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(6, 1fr);
+      }
+    }
+
+    .advantage-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      height: 100%;
+    }
+
+    .advantage-card.hoverable:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .icon-wrapper {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .icon-wrapper i {
+      font-size: 2rem;
+      color: white;
+    }
+
+    .pulse {
+      animation: pulse 2s infinite;
+    }
+
+    .text-gradient {
+      background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .slide-up {
+      animation: slideUp 0.6s ease forwards;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    .btn-glow {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+      border: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-glow:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</section><!-- End Advantages Section -->
+
+<!-- Global Recognition Section -->
+<section id="global-impact" class="global-impact section">
+  <div class="container">
+    <div class="section-header text-center" data-aos="fade-down">
+      <h2 class="gradient-text" style="font-weight: bold;">Programming Language Impact</h2>
+      <p class="animate-text">Discover how programming is shaping the modern world</p>
+    </div>
+
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <div class="impact-grid">
+          <div class="impact-card" data-aos="zoom-in">
+            <div class="card-inner">
+              <div class="card-front">
+                <i class="bi bi-globe2"></i>
+                <h3>Tech Innovation</h3>
+                <p>Driving technological advancement</p>
+              </div>
+              <div class="card-back">
+                <ul>
+                  <li>Software Development</li>
+                  <li>AI & Machine Learning</li>
+                  <li>Cutting-edge Tech</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="impact-card" data-aos="zoom-in" data-aos-delay="100">
+            <div class="card-inner">
+              <div class="card-front">
+                <i class="bi bi-briefcase"></i>
+                <h3>Business Solutions</h3>
+                <p>Powering modern enterprises</p>
+              </div>
+              <div class="card-back">
+                <ul>
+                  <li>Startups & Innovation</li>
+                  <li>Enterprise Systems</li>
+                  <li>Digital Transformation</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="impact-card" data-aos="zoom-in" data-aos-delay="200">
+            <div class="card-inner">
+              <div class="card-front">
+                <i class="bi bi-mortarboard"></i>
+                <h3>Education & Research</h3>
+                <p>Leading digital learning revolution</p>
+              </div>
+              <div class="card-back">
+                <ul>
+                  <li>Computer Science</li>
+                  <li>Data Science</li>
+                  <li>Research Computing</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="impact-image">
+          <img src="assets/img/france_map_flag.jpg" alt="Programming Global Impact" class="img-fluid rounded-4 shadow" style="max-width: 100%; height: 500px; width: 400px; object-fit: cover;">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .global-impact {
+      background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), 
+                  url('assets/img/bl.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      backdrop-filter: blur(10px);
+      padding: 80px 0;
+      position: relative;
+    }
+
+    .gradient-text {
+      background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .animate-text {
+      font-size: 1.2rem;
+      color: #666;
+      opacity: 0;
+      animation: fadeSlideUp 0.8s forwards 0.2s;
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .impact-card {
+      perspective: 1000px;
+      height: 200px;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+    }
+
+    .impact-card:hover .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-front, .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .card-front {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+    }
+
+    .card-front i {
+      font-size: 2.5rem;
+      color: #ff6b6b;
+      margin-bottom: 0.8rem;
+    }
+
+    .card-back {
+      background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+      transform: rotateY(180deg);
+      color: white;
+    }
+
+    .card-back ul {
+      list-style: none;
+      padding: 0;
+      text-align: center;
+    }
+
+    .card-back li {
+      margin: 8px 0;
+      font-size: 1rem;
+    }
+
+    .impact-image {
+      padding: 1.5rem;
+    }
+
+    .impact-image img {
+      border: 6px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .impact-image img:hover {
+      transform: scale(1.02);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .impact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</section>
+
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials section">
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2 style="background: linear-gradient(45deg, #ff6b6b, #ff8e53); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Student Success Stories</h2>
+        <p style="color: #6b7ba4;">See what our students say about their programming learning journey with us</p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row">
+          <div class="col-12">
+            <div class="critic-reviews" data-aos="fade-up" data-aos-delay="300">
+              <div class="row">
+                <div class="col-md-4">
+                  <div class="critic-review">
+                    <div class="review-quote">"</div>
+                    <div class="stars">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                    </div>
+                    <p>Brocode Academy provides comprehensive programming education that prepares students for real-world tech careers. The curriculum is industry-relevant and up-to-date.</p>
+                    <div class="critic-info">
+                      <div class="critic-name">TechCrunch</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="critic-review">
+                    <div class="review-quote">"</div>
+                    <div class="stars">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-half"></i>
+                    </div>
+                    <p>The hands-on approach and expert instructors at Brocode make learning programming accessible and engaging for all skill levels.</p>
+                    <div class="critic-info">
+                      <div class="critic-name">Forbes</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="critic-review">
+                    <div class="review-quote">"</div>
+                    <div class="stars">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                    </div>
+                    <p>Brocode Academy stands out with its practical curriculum and strong focus on employability skills. Highly recommended for aspiring developers.</p>
+                    <div class="critic-info">
+                      <div class="critic-name">Wired</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="testimonials-container">
+              <div class="swiper testimonials-slider init-swiper" data-aos="fade-up" data-aos-delay="400">
+                <script type="application/json" class="swiper-config">
+                  {
+                    "loop": true,
+                    "speed": 600,
+                    "autoplay": {
+                      "delay": 5000
+                    },
+                    "slidesPerView": 1,
+                    "spaceBetween": 30,
+                    "pagination": {
+                      "el": ".swiper-pagination",
+                      "type": "bullets",
+                      "clickable": true
+                    },
+                    "breakpoints": {
+                      "768": {
+                        "slidesPerView": 2
+                      },
+                      "992": {
+                        "slidesPerView": 3
+                      }
+                    }
+                  }
+                </script>
+
+                <div class="swiper-wrapper">
+                  <div class="swiper-slide">
+                    <div class="testimonial-item">
+                      <div class="stars">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                      </div>
+                      <p>
+                        The Python course at Brocode Academy was incredible! I went from zero coding experience to landing a junior developer job in just 6 months.
+                      </p>
+                      <div class="testimonial-profile">
+                        <img src="assets/img/person/person-f-1.webp" alt="Reviewer" class="img-fluid rounded-circle">
+                        <div>
+                          <h3>Jane Smith</h3>
+                          <h4>Junior Developer</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div><!-- End testimonial item -->
+
+                  <div class="swiper-slide">
+                    <div class="testimonial-item">
+                      <div class="stars">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                      </div>
+                      <p>
+                        Brocode's full-stack web development course gave me the skills and confidence to start my own freelance business. The projects were practical and portfolio-worthy.
+                      </p>
+                      <div class="testimonial-profile">
+                        <img src="assets/img/person/person-m-2.webp" alt="Reviewer" class="img-fluid rounded-circle">
+                        <div>
+                          <h3>Michael Johnson</h3>
+                          <h4>Full-Stack Developer</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div><!-- End testimonial item -->
+
+                  <div class="swiper-slide">
+                    <div class="testimonial-item">
+                      <div class="stars">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-half"></i>
+                      </div>
+                      <p>
+                        The data science program exceeded my expectations. The instructors were industry experts who provided real insights into the tech world.
+                      </p>
+                      <div class="testimonial-profile">
+                        <img src="assets/img/person/person-f-3.webp" alt="Reviewer" class="img-fluid rounded-circle">
+                        <div>
+                          <h3>Emily Davis</h3>
+                          <h4>Data Scientist</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div><!-- End testimonial item -->
+
+                  <div class="swiper-slide">
+                    <div class="testimonial-item">
+                      <div class="stars">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                      </div>
+                      <p>
+                        I transitioned from marketing to software engineering thanks to Brocode Academy. The curriculum was comprehensive and the career support was amazing.
+                      </p>
+                      <div class="testimonial-profile">
+                        <img src="assets/img/person/person-m-4.webp" alt="Reviewer" class="img-fluid rounded-circle">
+                        <div>
+                          <h3>Robert Wilson</h3>
+                          <h4>Software Engineer</h4>
+                        </div>
+                      </div>
+                    </div>
+                  </div><!-- End testimonial item -->
+
+                </div>
+                <div class="swiper-pagination"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-12 text-center" data-aos="fade-up">
+            <div class="overall-rating">
+              <div class="rating-number">4.8</div>
+              <div class="rating-stars">
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-half"></i>
+              </div>
+              <p>Based on 230+ reviews</p>
+              <div class="rating-platforms">
+                <span>GitHub</span>
+                <span>Stack Overflow</span>
+                <span>Coursera</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section><!-- /Testimonials Section -->
+
+
+    <!-- Cta Section -->
+<!-- Future Opportunities Section -->
+<section id="future-opportunities" class="future-opportunities section">
+  <div class="container">
+    <div class="section-header text-center" data-aos="fade-up">
+      <h2 class="gradient-heading" style="font-weight: bold;">Future Opportunities with Programming</h2>
+      <p class="subtitle">Open doors to exciting tech careers and opportunities</p>
+    </div>
+
+    <div class="row align-items-center">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="opportunities-content">
+          <div class="opportunity-card" data-aos="zoom-in" data-aos-delay="100">
+            <div class="icon">
+              <i class="bi bi-building"></i>
+            </div>
+            <div class="content">
+              <h3>Tech Companies</h3>
+              <p>Work with leading tech companies and innovative startups worldwide</p>
+            </div>
+          </div>
+
+          <div class="opportunity-card" data-aos="zoom-in" data-aos-delay="200">
+            <div class="icon">
+              <i class="bi bi-bank"></i>
+            </div>
+            <div class="content">
+              <h3>Freelance & Consulting</h3>
+              <p>Build your own business and work on diverse projects globally</p>
+            </div>
+          </div>
+
+          <div class="opportunity-card" data-aos="zoom-in" data-aos-delay="300">
+            <div class="icon">
+              <i class="bi bi-book"></i>
+            </div>
+            <div class="content">
+              <h3>Research & Innovation</h3>
+              <p>Contribute to cutting-edge research and technological advancement</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="opportunities-image">
+          <img src="assets/img/tower.jpg" alt="Future Opportunities" class="img-fluid floating" style="height: 500px; object-fit: cover;">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .future-opportunities {
+      padding: 80px 0;
+      background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9));
+    }
+
+    .gradient-heading {
+      background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .subtitle {
+      color: #666;
+      font-size: 1.2rem;
+      margin-bottom: 3rem;
+    }
+
+    .opportunity-card {
+      display: flex;
+      align-items: center;
+      background: white;
+      padding: 1.5rem;
+      border-radius: 15px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .opportunity-card:hover {
+      transform: translateX(10px);
+    }
+
+    .opportunity-card .icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 1.5rem;
+    }
+
+    .opportunity-card .icon i {
+      font-size: 1.8rem;
+      color: white;
+    }
+
+    .opportunity-card .content h3 {
+      color: #333;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .opportunity-card .content p {
+      color: #666;
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .opportunities-image {
+      position: relative;
+      padding: 2rem;
+    }
+
+    .opportunities-image img.floating {
+      animation: float 3s ease-in-out infinite;
+      border-radius: 20px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+      100% { transform: translateY(0px); }
+    }
+
+    @media (max-width: 991px) {
+      .opportunities-image {
+        margin-top: 3rem;
+      }
+      
+      .opportunity-card:hover {
+        transform: translateY(-5px);
+      }
+    }
+  </style>
+</section>
+<!-- End Future Opportunities Section -->
+
+  </main>
+
+<footer id="footer" class="footer accent-background">
+  <div class="container footer-top">
+    <div class="row gy-4">
+      <!-- About Section -->
+      <div class="col-lg-5 col-md-12 footer-about">
+        <a href="index.html" class="logo d-flex align-items-center">
+          <span class="sitename">FrenchPro</span>
+        </a>
+        <p>Join our community of French language learners and embark on an exciting journey to master one of the world's most beautiful and influential languages. Experience immersive learning with expert instructors.</p>
+        <div class="social-links d-flex mt-4">
+          <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-lg-2 col-6 footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Resources -->
+
+
+      <!-- Contact Information -->
+      <div class="col-lg-3 col-md-12 footer-contact text-center text-md-start">
+        <h4>Contact Us</h4>
+        <p>123</p>
+        <p>Puducherry, 75001</p>
+        <p>India</p>
+        <p class="mt-4"><strong>Phone:</strong> <span>+91 1234567890</span></p>
+        <p><strong>Email:</strong> <span>contact@frenchpro.com</span></p>
+      </div>
+    </div>
+  </div>
+
+  
+</footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>CodeMaster Admin Dashboard</title>
+	<!-- React & Babel -->
+	<script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+	<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+	<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+	<!-- Chart.js CDN -->
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+	<!-- Bootstrap CSS -->
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	<style>
+		/* Modern Attractive Enhancements */
+		   body {
+			   background: linear-gradient(120deg, #e0e7ff 0%, #f8fafc 60%, #f5e8ff 100%);
+			   font-family: 'Inter', 'Roboto', 'Raleway', 'Ubuntu', sans-serif;
+			   color: #111;
+		   }
+		   .sidebar {
+			   background: rgba(255,255,255,0.85);
+			   box-shadow: 0 8px 32px 0 rgba(124,58,237,0.13);
+			   border-radius: 0 32px 32px 0;
+			   border-right: 2px solid #e5e7eb;
+			   backdrop-filter: blur(18px);
+			   color: #000;
+		   }
+		   .nav-link {
+			   font-size: 1.12rem;
+			   font-weight: 600;
+			   letter-spacing: 0.2px;
+			   transition: background 0.2s, color 0.2s, transform 0.2s;
+			   color: #222 !important;
+		   }
+		   .nav-link.active, .nav-link:hover {
+			   background: linear-gradient(90deg, #a78bfa 0%, #7c3aed 100%) !important;
+			   color: #fff !important;
+			   transform: translateX(6px) scale(1.04);
+			   box-shadow: 0 2px 8px rgba(124,58,237,0.10);
+		   }
+		   .card, .stat-card, .recent-activity-card {
+			   background: rgba(255,255,255,0.92) !important;
+			   border-radius: 22px !important;
+			   box-shadow: 0 8px 36px 0 rgba(124,58,237,0.10) !important;
+			   border: none !important;
+			   transition: box-shadow 0.2s, transform 0.2s;
+			   color: #000;
+		   }
+		   .card:hover, .stat-card:hover, .recent-activity-card:hover {
+			   box-shadow: 0 16px 48px 0 rgba(124,58,237,0.18) !important;
+			   transform: translateY(-2px) scale(1.01);
+		   }
+		   .btn, .btn-primary {
+			   background: linear-gradient(90deg, #7c3aed 0%, #a78bfa 100%);
+			   color: #fff !important;
+			   border: none;
+			   border-radius: 12px;
+			   font-weight: 600;
+			   box-shadow: 0 2px 8px rgba(124,58,237,0.08);
+			   transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+		   }
+		   .btn:hover, .btn-primary:hover {
+			   background: linear-gradient(90deg, #a78bfa 0%, #7c3aed 100%);
+			   color: #fff !important;
+			   box-shadow: 0 4px 16px rgba(124,58,237,0.13);
+			   transform: translateY(-1px) scale(1.03);
+		   }
+		   .header, .sidebar-header {
+			   background: transparent !important;
+			   border-radius: 0 0 22px 22px;
+			   box-shadow: none;
+		   }
+		   .dashboard-header {
+			   display: flex;
+			   align-items: center;
+			   justify-content: space-between;
+			   padding: 32px 36px 0 36px;
+			   background: transparent;
+			   position: relative;
+			   z-index: 2;
+		   }
+		   .user-profile {
+			   display: flex;
+			   align-items: center;
+			   gap: 16px;
+			   background: var(--glass);
+			   border-radius: 12px;
+			   padding: 6px 16px 6px 6px;
+			   box-shadow: 0 2px 12px 0 rgba(30,41,59,0.08);
+		   }
+		   .user-avatar {
+			   width: 44px; height: 44px;
+			   border-radius: 50%;
+			   object-fit: cover;
+			   border: 2.5px solid var(--primary);
+			   background: #fff;
+			   box-shadow: 0 2px 12px 0 rgba(108,99,255,0.12);
+			   display: flex; align-items: center; justify-content: center; color: var(--primary); font-weight: bold; font-size: 1.3rem;
+		   }
+		   .user-profile-info {
+			   display: flex;
+			   flex-direction: column;
+			   gap: 2px;
+		   }
+		   .user-profile-info .name {
+			   font-weight: 600;
+			   font-size: 1.08rem;
+			   color: var(--text);
+		   }
+		   .user-profile-info .status {
+			   font-size: 0.97rem;
+			   color: var(--text-light);
+		   }
+		   .header-actions {
+			   display: flex;
+			   align-items: center;
+			   gap: 18px;
+		   }
+		   .content-area, .fade-in, .recent-activity-card {
+			   animation: fadeInUp 0.7s cubic-bezier(.4,0,.2,1);
+		   }
+		   @keyframes fadeInUp {
+			   from { opacity: 0; transform: translateY(30px); }
+			   to { opacity: 1; transform: translateY(0); }
+		   }
+		   /* Brocode Student Dashboard Consistent Styles */
+		   :root {
+			   --primary: #6a11cb;
+			   --primary-dark: #2575fc;
+			   --accent: #8e44ad;
+			   --success: #2ecc71;
+			   --danger: #ef4444;
+			   --warning: #f59e0b;
+			   --text: #222;
+			   --text-light: #666;
+			   --background: #f8fafc;
+			   --card-bg: #fff;
+			   --border-radius: 15px;
+			   --shadow: 0 0 30px rgba(0,0,0,0.08);
+			   --glass: rgba(255,255,255,0.98);
+		   }
+		   * { margin: 0; padding: 0; box-sizing: border-box; }
+		  body { font-family: 'Inter', 'Roboto', 'Raleway', 'Ubuntu', sans-serif; background: var(--background); color: #111; line-height: 1.6; }
+		  .dashboard-container { display: flex; min-height: 100vh; }
+		  .sidebar { width: 260px; position: fixed; height: 100vh; overflow-y: auto; z-index: 1000; box-shadow: 0 0 20px rgba(106,17,203,0.10); background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%) !important; color: #fff !important; }
+		  .sidebar-header { padding: 2rem 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.13); }
+		  .sidebar-header h3 { font-size: 1.7rem; font-weight: 800; margin-bottom: 0.5rem; letter-spacing: 1px; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.10); }
+		  .nav-link { padding: 1rem 1.5rem; border-radius: 12px; margin: 0.25rem 0; transition: all 0.3s cubic-bezier(.4,0,.2,1); display: flex; align-items: center; text-decoration: none; border-left: 3px solid transparent; font-size: 1.13rem; color: #fff !important; opacity: 0.95; }
+		  .nav-link i { margin-right: 0.75rem; width: 22px; text-align: center; font-size: 1.2rem; }
+		  .main-content { flex: 1; margin-left: 260px; min-height: 100vh; background: linear-gradient(120deg, #f8fafc 60%, #e0e7ff 100%); }
+		  .header { background: #fff; padding: 1.5rem 2rem; box-shadow: 0 8px 32px rgba(106,17,203,0.10); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 2px solid #e5e7eb; }
+		  .user-profile { display: flex; align-items: center; gap: 1rem; }
+		  .user-avatar { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; font-size: 1.3rem; box-shadow: 0 2px 8px rgba(106,17,203,0.15); }
+		  .content-area { padding: 2.5rem 2rem; }
+		  .card { border: none; border-radius: var(--border-radius); box-shadow: var(--shadow); background: var(--card-bg); transition: transform 0.3s, box-shadow 0.3s; }
+		  .card:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 8px 32px rgba(106,17,203,0.13); }
+		  .stat-card { padding: 2rem 1.5rem; text-align: center; position: relative; overflow: hidden; border-radius: var(--border-radius); background: linear-gradient(120deg, #f8fafc 80%, #e0e7ff 100%); box-shadow: 0 2px 12px rgba(106,17,203,0.07); animation: statFadeIn 0.7s cubic-bezier(.4,0,.2,1); }
+		  .stat-icon { font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--primary); filter: drop-shadow(0 2px 8px #6a11cb88); animation: iconPop 0.7s cubic-bezier(.4,0,.2,1); }
+		  .stat-number { font-size: 2.7rem; font-weight: 800; color: var(--primary); margin-bottom: 0.5rem; letter-spacing: 1px; }
+		  .stat-label { font-size: 1.1rem; color: var(--text-light); font-weight: 500; }
+		  @keyframes statFadeIn { from { opacity: 0; transform: scale(0.95) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+		  @keyframes iconPop { 0% { transform: scale(0.7); } 80% { transform: scale(1.15); } 100% { transform: scale(1); } }
+		  .recent-activity-card { border-radius: var(--border-radius); background: linear-gradient(120deg, #e0e7ff 80%, #f8fafc 100%); box-shadow: 0 2px 12px rgba(106,17,203,0.07); animation: fadeInUp 0.7s cubic-bezier(.4,0,.2,1); }
+		  .recent-activity-card h5 { font-weight: 700; color: var(--primary); }
+		  .recent-activity-list li { margin-bottom: 0.5rem; font-size: 1.08rem; }
+		  .btn-primary, .btn-success, .btn-danger, .btn-warning { border-radius: 12px; font-weight: 600; box-shadow: 0 2px 8px rgba(106,17,203,0.07); }
+		  .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border: none; }
+		  .btn-primary:hover { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); }
+		  .btn-success { background: linear-gradient(135deg, var(--success), var(--primary)); border: none; }
+		  .btn-danger { background: linear-gradient(135deg, var(--danger), var(--primary)); border: none; }
+		  .btn-warning { background: linear-gradient(135deg, var(--warning), var(--primary)); border: none; }
+		  @media (max-width: 768px) { .sidebar { transform: translateX(-100%); } .main-content { margin-left: 0; } .content-area { padding: 1rem; } }
+		  .loading-spinner { display: flex; justify-content: center; align-items: center; height: 200px; }
+		  .spinner-border { color: var(--primary); }
+		  .fade-in { animation: fadeIn 0.5s cubic-bezier(.4,0,.2,1); }
+		  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+	</style>
+</head>
+<body>
+	<div id="root"></div>
+	<script type="text/babel">
+		const { useState, useEffect } = React;
+		// Fixed admin account
+		const adminUser = { id: "admin", fullName: "Admin User", email: "admin@frenchapp.com", role: "admin", avatar: "AD" };
+		// Sidebar navigation for admin
+		const adminNav = [
+			{ id: "dashboard", label: "Dashboard", icon: "fas fa-tachometer-alt" },
+			{ id: "trainers", label: "Manage Trainers", icon: "fas fa-chalkboard-teacher" },
+			{ id: "students", label: "Manage Students", icon: "fas fa-user-graduate" },
+			{ id: "courses", label: "Courses & Classes", icon: "fas fa-book-open" },
+			{ id: "exams", label: "Exams", icon: "fas fa-file-alt" },
+			{ id: "payments", label: "Payments", icon: "fas fa-credit-card" },
+			{ id: "notes", label: "Notes", icon: "fas fa-sticky-note" },
+			{ id: "reports", label: "Reports", icon: "fas fa-chart-bar" },
+			{ id: "settings", label: "Settings", icon: "fas fa-cog" }
+		];
+		const Sidebar = ({ activeTab, setActiveTab }) => (
+			<nav className="sidebar">
+				<div className="sidebar-header">
+					<h3>Admin Portal</h3>
+					<p className="text-light">Centralized Control</p>
+				</div>
+				<div className="nav flex-column">
+					{adminNav.map(item => (
+						<a key={item.id} href="#" className={`nav-link ${activeTab === item.id ? 'active' : ''}`} onClick={e => {e.preventDefault(); setActiveTab(item.id);}}>
+							<i className={item.icon}></i>{item.label}
+						</a>
+					))}
+				</div>
+			</nav>
+		);
+		   const Header = ({ user, onLogout }) => (
+			   <header className="dashboard-header">
+				   <div><h1 className="h4 mb-0">Admin Dashboard</h1></div>
+				   <div className="user-profile">
+					   <div className="user-avatar">{user.avatar}</div>
+					   <div className="user-profile-info">
+						   <div className="name">{user.fullName}</div>
+						   <div className="status">{user.email}</div>
+					   </div>
+					   <div className="header-actions">
+						   <button className="btn btn-primary btn-sm" onClick={onLogout}><i className="fas fa-sign-out-alt me-1"></i>Logout</button>
+					   </div>
+				   </div>
+			   </header>
+		   );
+		// Tab components (stubs)
+		function DashboardTab() {
+			// Demo stats
+			const stats = [
+				{ label: "Active Trainers", value: 6, icon: "fa-chalkboard-teacher", color: "var(--primary)" },
+				{ label: "Enrolled Students", value: 120, icon: "fa-user-graduate", color: "var(--success)" },
+				{ label: "Courses", value: 8, icon: "fa-book-open", color: "var(--primary-dark)" },
+				{ label: "System Health", value: "100%", icon: "fa-heartbeat", color: "var(--accent)" }
+			];
+			const activities = [
+				"Trainer \"Marie\" added",
+				"Student \"Alex\" enrolled",
+				"Course \"French A1\" updated"
+			];
+			return (
+				<div className="fade-in">
+					<h2 className="mb-4" style={{fontWeight:800,letterSpacing:1,color:"var(--primary)"}}>Admin Overview</h2>
+					<div className="row mb-4 g-4">
+						{stats.map((stat, i) => (
+							<div className="col-md-3 col-6" key={i}>
+								<div className="stat-card" style={{borderLeft: `6px solid ${stat.color}`}}>
+									<div className="stat-icon" style={{color: stat.color}}><i className={`fas ${stat.icon}`}></i></div>
+									<div className="stat-number" style={{color: stat.color}}>{stat.value}</div>
+									<div className="stat-label">{stat.label}</div>
+								</div>
+							</div>
+						))}
+					</div>
+					<div className="recent-activity-card card mt-2">
+						<div className="card-header"><h5 className="mb-0"><i className="fas fa-bolt me-2" style={{color:'var(--primary)'}}></i>Recent Activity</h5></div>
+						<div className="card-body">
+							<ul className="recent-activity-list">
+								{activities.map((act, i) => (
+									<li key={i}><i className="fas fa-check-circle me-2" style={{color:'var(--success)'}}></i>{act}</li>
+								))}
+							</ul>
+						</div>
+					</div>
+				</div>
+			);
+		}
+		// User Management Tab (Trainers & Students)
+		function TrainersTab() {
+			const [trainers, setTrainers] = useState([
+				{ id: 1, name: "Marie Dubois", email: "marie.dubois@frenchapp.com", password: "", role: "Trainer" },
+				{ id: 2, name: "Jean Martin", email: "jean.martin@frenchapp.com", password: "", role: "Trainer" }
+			]);
+			const [form, setForm] = useState({ name: "", email: "", password: "", role: "Trainer" });
+			const [editId, setEditId] = useState(null);
+			function handleChange(e) { setForm({ ...form, [e.target.name]: e.target.value }); }
+			function handleAdd() {
+				if (!form.name || !form.email || !form.password) return;
+				setTrainers([...trainers, { ...form, id: Date.now() }]);
+				setForm({ name: "", email: "", password: "", role: "Trainer" });
+			}
+			function handleEdit(id) {
+				const t = trainers.find(tr => tr.id === id);
+				setForm({ name: t.name, email: t.email, password: t.password || '', role: t.role });
+				setEditId(id);
+			}
+			function handleUpdate() {
+				setTrainers(trainers.map(tr => tr.id === editId ? { ...form, id: editId } : tr));
+				setForm({ name: "", email: "", password: "", role: "Trainer" });
+				setEditId(null);
+			}
+			function handleDelete(id) { setTrainers(trainers.filter(tr => tr.id !== id)); }
+			return (
+				<div className="fade-in">
+					<h2>User Management: Trainers</h2>
+					<div className="card mb-4"><div className="card-body">
+						<div className="mb-2 d-flex gap-2">
+							<input name="name" value={form.name} onChange={handleChange} className="form-control" placeholder="Name" />
+							<input name="email" value={form.email} onChange={handleChange} className="form-control" placeholder="Email" />
+							<input name="password" type="password" value={form.password || ''} onChange={handleChange} className="form-control" placeholder="Password" />
+							{editId ? (
+								<button className="btn btn-primary" onClick={handleUpdate}>Update</button>
+							) : (
+								<button className="btn btn-success" onClick={handleAdd}>Add</button>
+							)}
+						</div>
+						<table className="table table-bordered">
+							<thead><tr><th>Name</th><th>Email</th><th>Password</th><th>Role</th><th>Actions</th></tr></thead>
+							<tbody>
+								{trainers.map(tr => (
+									<tr key={tr.id}><td>{tr.name}</td><td>{tr.email}</td><td>{tr.password || ''}</td><td>{tr.role}</td><td>
+										<button className="btn btn-sm btn-primary me-1" onClick={() => handleEdit(tr.id)}>Edit</button>
+										<button className="btn btn-sm btn-danger" onClick={() => handleDelete(tr.id)}>Delete</button>
+									</td></tr>
+								))}
+							</tbody>
+						</table>
+					</div></div>
+					<div className="card"><div className="card-body">
+						<h5>Role Assignment</h5>
+						<p>Assign roles to users (Trainer/Student).</p>
+					</div></div>
+				</div>
+			);
+		}
+		function StudentsTab() {
+			const [students, setStudents] = useState([
+				{ id: 1, name: "Alex Johnson", email: "alex.johnson@university.edu", role: "Student" }
+			]);
+			const [form, setForm] = useState({ name: "", email: "", role: "Student" });
+			const [editId, setEditId] = useState(null);
+			function handleChange(e) { setForm({ ...form, [e.target.name]: e.target.value }); }
+			function handleAdd() {
+				if (!form.name || !form.email) return;
+				setStudents([...students, { ...form, id: Date.now() }]);
+				setForm({ name: "", email: "", role: "Student" });
+			}
+			function handleEdit(id) {
+				const s = students.find(st => st.id === id);
+				setForm({ name: s.name, email: s.email, role: s.role });
+				setEditId(id);
+			}
+			function handleUpdate() {
+				setStudents(students.map(st => st.id === editId ? { ...form, id: editId } : st));
+				setForm({ name: "", email: "", role: "Student" });
+				setEditId(null);
+			}
+			function handleDelete(id) { setStudents(students.filter(st => st.id !== id)); }
+			return (
+				<div className="fade-in">
+					<h2>User Management: Students</h2>
+					<div className="card mb-4"><div className="card-body">
+						<div className="mb-2 d-flex gap-2">
+							<input name="name" value={form.name} onChange={handleChange} className="form-control" placeholder="Name" />
+							<input name="email" value={form.email} onChange={handleChange} className="form-control" placeholder="Email" />
+							{editId ? (
+								<button className="btn btn-primary" onClick={handleUpdate}>Update</button>
+							) : (
+								<button className="btn btn-success" onClick={handleAdd}>Add</button>
+							)}
+						</div>
+						<table className="table table-bordered">
+							<thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Actions</th></tr></thead>
+							<tbody>
+								{students.map(st => (
+									<tr key={st.id}><td>{st.name}</td><td>{st.email}</td><td>{st.role}</td><td>
+										<button className="btn btn-sm btn-primary me-1" onClick={() => handleEdit(st.id)}>Edit</button>
+										<button className="btn btn-sm btn-danger" onClick={() => handleDelete(st.id)}>Delete</button>
+									</td></tr>
+								))}
+							</tbody>
+						</table>
+					</div></div>
+					<div className="card"><div className="card-body">
+						<h5>Role Assignment</h5>
+						<p>Assign roles to users (Trainer/Student).</p>
+					</div></div>
+				</div>
+			);
+		}
+		// Course Management Tab
+		function CoursesTab() {
+			const [courses, setCourses] = useState([
+				{ id: 1, title: "French A1", trainer: "Marie Dubois", start: "2025-09-19" }
+			]);
+			const [form, setForm] = useState({ title: "", trainer: "", start: "" });
+			const [editId, setEditId] = useState(null);
+			function handleChange(e) { setForm({ ...form, [e.target.name]: e.target.value }); }
+			function handleAdd() {
+				if (!form.title || !form.trainer || !form.start) return;
+				setCourses([...courses, { ...form, id: Date.now() }]);
+				setForm({ title: "", trainer: "", start: "" });
+			}
+			function handleEdit(id) {
+				const c = courses.find(cs => cs.id === id);
+				setForm({ title: c.title, trainer: c.trainer, start: c.start });
+				setEditId(id);
+			}
+			function handleUpdate() {
+				setCourses(courses.map(cs => cs.id === editId ? { ...form, id: editId } : cs));
+				setForm({ title: "", trainer: "", start: "" });
+				setEditId(null);
+			}
+			function handleDelete(id) { setCourses(courses.filter(cs => cs.id !== id)); }
+			function getExpiry(start) {
+				if (!start) return "";
+				const d = new Date(start);
+				d.setMonth(d.getMonth() + 6);
+				return d.toISOString().slice(0, 10);
+			}
+			return (
+				<div className="fade-in">
+					<h2>Course Management</h2>
+					<div className="card mb-4"><div className="card-body">
+						<div className="mb-2 d-flex gap-2">
+							<input name="title" value={form.title} onChange={handleChange} className="form-control" placeholder="Course Title" />
+							<input name="trainer" value={form.trainer} onChange={handleChange} className="form-control" placeholder="Trainer" />
+							<input name="start" value={form.start} onChange={handleChange} className="form-control" type="date" />
+							{editId ? (
+								<button className="btn btn-primary" onClick={handleUpdate}>Update</button>
+							) : (
+								<button className="btn btn-success" onClick={handleAdd}>Add</button>
+							)}
+						</div>
+						<table className="table table-bordered">
+							<thead><tr><th>Title</th><th>Trainer</th><th>Start</th><th>Expiry</th><th>Actions</th></tr></thead>
+							<tbody>
+								{courses.map(cs => (
+									<tr key={cs.id}><td>{cs.title}</td><td>{cs.trainer}</td><td>{cs.start}</td><td>{getExpiry(cs.start)}</td><td>
+										<button className="btn btn-sm btn-primary me-1" onClick={() => handleEdit(cs.id)}>Edit</button>
+										<button className="btn btn-sm btn-danger" onClick={() => handleDelete(cs.id)}>Delete</button>
+									</td></tr>
+								))}
+							</tbody>
+						</table>
+						<p className="mt-2 text-muted">Courses auto-expire after 6 months.</p>
+					</div></div>
+				</div>
+			);
+		}
+		// Question Bank Tab
+		function ExamsTab() {
+			const [questions, setQuestions] = useState([
+				{ id: 1, text: "What is the capital of France?", type: "MCQ", topic: "Geography" }
+			]);
+			const [form, setForm] = useState({ text: "", type: "MCQ", topic: "" });
+			const [editId, setEditId] = useState(null);
+			function handleChange(e) { setForm({ ...form, [e.target.name]: e.target.value }); }
+			function handleAdd() {
+				if (!form.text || !form.topic) return;
+				setQuestions([...questions, { ...form, id: Date.now() }]);
+				setForm({ text: "", type: "MCQ", topic: "" });
+			}
+			function handleEdit(id) {
+				const q = questions.find(qs => qs.id === id);
+				setForm({ text: q.text, type: q.type, topic: q.topic });
+				setEditId(id);
+			}
+			function handleUpdate() {
+				setQuestions(questions.map(qs => qs.id === editId ? { ...form, id: editId } : qs));
+				setForm({ text: "", type: "MCQ", topic: "" });
+				setEditId(null);
+			}
+			function handleDelete(id) { setQuestions(questions.filter(qs => qs.id !== id)); }
+			return (
+				<div className="fade-in">
+					<h2>Question Bank</h2>
+					<div className="card mb-4"><div className="card-body">
+						<div className="mb-2 d-flex gap-2">
+							<input name="text" value={form.text} onChange={handleChange} className="form-control" placeholder="Question" />
+							<select name="type" value={form.type} onChange={handleChange} className="form-select">
+								<option value="MCQ">MCQ</option>
+								<option value="Subjective">Subjective</option>
+							</select>
+							<input name="topic" value={form.topic} onChange={handleChange} className="form-control" placeholder="Topic" />
+							{editId ? (
+								<button className="btn btn-primary" onClick={handleUpdate}>Update</button>
+							) : (
+								<button className="btn btn-success" onClick={handleAdd}>Add</button>
+							)}
+						</div>
+						<table className="table table-bordered">
+							<thead><tr><th>Question</th><th>Type</th><th>Topic</th><th>Actions</th></tr></thead>
+							<tbody>
+								{questions.map(qs => (
+									<tr key={qs.id}><td>{qs.text}</td><td>{qs.type}</td><td>{qs.topic}</td><td>
+										<button className="btn btn-sm btn-primary me-1" onClick={() => handleEdit(qs.id)}>Edit</button>
+										<button className="btn btn-sm btn-danger" onClick={() => handleDelete(qs.id)}>Delete</button>
+									</td></tr>
+								))}
+							</tbody>
+						</table>
+						<p className="mt-2 text-muted">Categorize questions by topic. Supports MCQs and Subjective.</p>
+					</div></div>
+				</div>
+			);
+		}
+		// Notes Management Tab
+		function NotesTab() {
+			const [notes, setNotes] = useState([
+				{ id: 1, title: "Week 1 Notes", type: "PDF" }
+			]);
+			const [form, setForm] = useState({ title: "", type: "PDF" });
+			const [editId, setEditId] = useState(null);
+			function handleChange(e) { setForm({ ...form, [e.target.name]: e.target.value }); }
+			function handleAdd() {
+				if (!form.title) return;
+				setNotes([...notes, { ...form, id: Date.now() }]);
+				setForm({ title: "", type: "PDF" });
+			}
+			function handleEdit(id) {
+				const n = notes.find(nt => nt.id === id);
+				setForm({ title: n.title, type: n.type });
+				setEditId(id);
+			}
+			function handleUpdate() {
+				setNotes(notes.map(nt => nt.id === editId ? { ...form, id: editId } : nt));
+				setForm({ title: "", type: "PDF" });
+				setEditId(null);
+			}
+			function handleDelete(id) { setNotes(notes.filter(nt => nt.id !== id)); }
+			return (
+				<div className="fade-in">
+					<h2>Notes Management</h2>
+					<div className="card mb-4"><div className="card-body">
+						<div className="mb-2 d-flex gap-2">
+							<input name="title" value={form.title} onChange={handleChange} className="form-control" placeholder="Note Title" />
+							<select name="type" value={form.type} onChange={handleChange} className="form-select">
+								<option value="PDF">PDF</option>
+								<option value="DOC">DOC</option>
+								<option value="PPT">PPT</option>
+							</select>
+							{editId ? (
+								<button className="btn btn-primary" onClick={handleUpdate}>Update</button>
+							) : (
+								<button className="btn btn-success" onClick={handleAdd}>Upload</button>
+							)}
+						</div>
+						<table className="table table-bordered">
+							<thead><tr><th>Title</th><th>Type</th><th>Actions</th></tr></thead>
+							<tbody>
+								{notes.map(nt => (
+									<tr key={nt.id}><td>{nt.title}</td><td>{nt.type}</td><td>
+										<button className="btn btn-sm btn-primary me-1" onClick={() => handleEdit(nt.id)}>Edit</button>
+										<button className="btn btn-sm btn-danger" onClick={() => handleDelete(nt.id)}>Delete</button>
+									</td></tr>
+								))}
+							</tbody>
+						</table>
+						<p className="mt-2 text-muted">Supported formats: PDF, DOC, PPT.</p>
+					</div></div>
+				</div>
+			);
+		}
+		// Reports & Analytics Tab with Chart.js
+		function ReportsTab() {
+			const [activity, setActivity] = useState([
+				"Alex Johnson enrolled in French A1",
+				"Marie Dubois conducted 2 live sessions",
+				"Payment received from Alex Johnson"
+			]);
+			const [trend, setTrend] = useState("Student results, trainer activity, payments overview.");
+			// Demo data for charts
+			const userActivityData = {
+				labels: ["Enrollments", "Sessions", "Payments"],
+				datasets: [{
+					label: "User Activity",
+					data: [12, 8, 5],
+					backgroundColor: ["#6366f1", "#10b981", "#f59e0b"]
+				}]
+			};
+			const performanceData = {
+				labels: ["Marie Dubois", "Jean Martin", "Alex Johnson"],
+				datasets: [{
+					label: "Performance",
+					data: [85, 78, 92],
+					borderColor: "#8b5cf6",
+					backgroundColor: "rgba(139,92,246,0.2)",
+					fill: true
+				}]
+			};
+			const paymentsData = {
+				labels: ["Paid", "Pending", "Refunded"],
+				datasets: [{
+					label: "Payments",
+					data: [10, 2, 1],
+					backgroundColor: ["#10b981", "#f59e0b", "#ef4444"]
+				}]
+			};
+			useEffect(() => {
+				// User Activity Bar Chart
+				const ctx1 = document.getElementById("userActivityChart");
+				if (ctx1 && !ctx1.chart) {
+					ctx1.chart = new Chart(ctx1, {
+						type: "bar",
+						data: userActivityData,
+						options: { responsive: true, plugins: { legend: { display: false } } }
+					});
+				}
+				// Performance Line Chart
+				const ctx2 = document.getElementById("performanceChart");
+				if (ctx2 && !ctx2.chart) {
+					ctx2.chart = new Chart(ctx2, {
+						type: "line",
+						data: performanceData,
+						options: { responsive: true }
+					});
+				}
+				// Payments Pie Chart
+				const ctx3 = document.getElementById("paymentsChart");
+				if (ctx3 && !ctx3.chart) {
+					ctx3.chart = new Chart(ctx3, {
+						type: "pie",
+						data: paymentsData,
+						options: { responsive: true }
+					});
+				}
+				// Cleanup charts on tab switch
+				return () => {
+					[ctx1, ctx2, ctx3].forEach(ctx => { if (ctx && ctx.chart) { ctx.chart.destroy(); ctx.chart = null; } });
+				};
+			}, []);
+			return (
+				<div className="fade-in">
+					<h2>Reports & Analytics</h2>
+					<div className="row mb-4">
+						<div className="col-md-4 mb-3">
+							<div className="card"><div className="card-body">
+								<h5>User Activity</h5>
+								<canvas id="userActivityChart" height="180"></canvas>
+							</div></div>
+						</div>
+						<div className="col-md-4 mb-3">
+							<div className="card"><div className="card-body">
+								<h5>Performance Trends</h5>
+								<canvas id="performanceChart" height="180"></canvas>
+							</div></div>
+						</div>
+						<div className="col-md-4 mb-3">
+							<div className="card"><div className="card-body">
+								<h5>Payments Overview</h5>
+								<canvas id="paymentsChart" height="180"></canvas>
+							</div></div>
+						</div>
+					</div>
+					<div className="card mb-4"><div className="card-body">
+						<h5>User Activity Log</h5>
+						<ul>
+							{activity.map((a, i) => <li key={i}>{a}</li>)}
+						</ul>
+					</div></div>
+					<div className="card"><div className="card-body">
+						<h5>Performance Trends (Notes)</h5>
+						<textarea className="form-control" value={trend} onChange={e => setTrend(e.target.value)} />
+					</div></div>
+				</div>
+			);
+		}
+		// Settings Tab
+		function SettingsTab() {
+			const [security, setSecurity] = useState("Manage password policies, access controls.");
+			const [site, setSite] = useState("Update site name, logo, and other settings.");
+			return (
+				<div className="fade-in">
+					<h2>Settings</h2>
+					<div className="card mb-4"><div className="card-body">
+						<h5>Security Controls</h5>
+						<textarea className="form-control mb-2" value={security} onChange={e => setSecurity(e.target.value)} />
+					</div></div>
+					<div className="card"><div className="card-body">
+						<h5>Site Configuration</h5>
+						<textarea className="form-control" value={site} onChange={e => setSite(e.target.value)} />
+					</div></div>
+				</div>
+			);
+		}
+		// Main Admin Dashboard
+		const AdminDashboard = () => {
+			const [activeTab, setActiveTab] = useState("dashboard");
+			const [user, setUser] = useState(adminUser);
+			const logout = () => { setUser(null); window.location.href = "login.html"; };
+			const renderTab = () => {
+				switch (activeTab) {
+					case "dashboard": return <DashboardTab />;
+					case "trainers": return <TrainersTab />;
+					case "students": return <StudentsTab />;
+					case "courses": return <CoursesTab />;
+					case "exams": return <ExamsTab />;
+					// Removed PaymentsTab (not defined)
+					case "notes": return <NotesTab />;
+					case "reports": return <ReportsTab />;
+					case "settings": return <SettingsTab />;
+					default: return <DashboardTab />;
+				}
+			};
+			if (!user) {
+				return (<div className="text-center py-5"><h3>Please login as Admin</h3><button className="btn btn-primary" onClick={() => window.location.href = "login.html"}>Go to Login</button></div>);
+			}
+			return (
+				<div className="dashboard-container">
+					<Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
+					<main className="main-content">
+						<Header user={user} onLogout={logout} />
+						<div className="content-area">{renderTab()}</div>
+					</main>
+				</div>
+			);
+		};
+		const root = ReactDOM.createRoot(document.getElementById('root'));
+		root.render(<AdminDashboard />);
+	</script>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

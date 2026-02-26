@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeMaster Trainer Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.min.js"></script>
+    <style>
+        /* Modern Attractive Enhancements */
+        body {
+            background: linear-gradient(135deg, #fdf6e3 60%, #f5e8ff 100%, #e0f7fa 120%);
+            font-family: 'Inter', 'Roboto', 'Raleway', 'Ubuntu', sans-serif;
+        }
+        .sidebar {
+            background: rgba(255,255,255,0.85) !important;
+            box-shadow: 0 8px 32px 0 rgba(124,58,237,0.13);
+            border-radius: 0 32px 32px 0;
+            border-right: 2px solid #e5e7eb;
+            backdrop-filter: blur(18px);
+            transition: background 0.3s, box-shadow 0.3s;
+        }
+        .sidebar .nav-link {
+            font-size: 1.12rem;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            transition: background 0.2s, color 0.2s, transform 0.2s;
+        }
+        .sidebar .nav-link.active, .sidebar .nav-link:hover {
+            background: linear-gradient(90deg, #a78bfa 0%, #7c3aed 100%) !important;
+            color: #fff !important;
+            transform: translateX(6px) scale(1.04);
+            box-shadow: 0 2px 8px rgba(124,58,237,0.10);
+        }
+        .card, .stat-card, .stat-card-2, .stat-card-3, .stat-card-4, .trainee-card, .course-card, .session-card {
+            background: rgba(255,255,255,0.92) !important;
+            border-radius: 22px !important;
+            box-shadow: 0 8px 36px 0 rgba(124,58,237,0.10) !important;
+            border: none !important;
+            transition: box-shadow 0.2s, transform 0.2s;
+            animation: fadeInUp 0.7s cubic-bezier(.4,0,.2,1);
+        }
+        .card:hover, .stat-card:hover, .stat-card-2:hover, .stat-card-3:hover, .stat-card-4:hover, .trainee-card:hover, .course-card:hover, .session-card:hover {
+            box-shadow: 0 16px 48px 0 rgba(124,58,237,0.18) !important;
+            transform: translateY(-2px) scale(1.01);
+        }
+        .btn, .btn-primary {
+            background: linear-gradient(90deg, #7c3aed 0%, #a78bfa 100%) !important;
+            color: #fff !important;
+            border: none !important;
+            border-radius: 12px !important;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(124,58,237,0.08);
+            transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+        }
+        .btn:hover, .btn-primary:hover {
+            background: linear-gradient(90deg, #a78bfa 0%, #7c3aed 100%) !important;
+            color: #fff !important;
+            box-shadow: 0 4px 16px rgba(124,58,237,0.13);
+            transform: translateY(-1px) scale(1.03);
+        }
+        .navbar, .navbar-brand {
+            background: rgba(255,255,255,0.85) !important;
+            border-radius: 0 0 22px 22px;
+            box-shadow: 0 4px 24px 0 rgba(124,58,237,0.07);
+        }
+        .content-section {
+            animation: fadeInUp 0.7s cubic-bezier(.4,0,.2,1);
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .sidebar {
+            min-height: 100vh;
+            background: rgba(255,255,255,0.92) !important;
+            box-shadow: 0 8px 32px 0 rgba(124,58,237,0.13);
+            border-radius: 0 32px 32px 0;
+            border-right: 2px solid #e5e7eb;
+            backdrop-filter: blur(18px);
+        }
+        .sidebar .nav-link {
+            color: #4b2994 !important;
+            border-radius: 8px;
+            margin: 2px 0;
+            font-weight: 600;
+            font-size: 1.08rem;
+            letter-spacing: 0.1px;
+            transition: background 0.2s, color 0.2s, transform 0.2s;
+            display: flex;
+            align-items: center;
+        }
+        .sidebar .nav-link i {
+            color: #7c3aed !important;
+            font-size: 1.2rem;
+            margin-right: 0.75rem;
+        }
+        .sidebar .nav-link.active, .sidebar .nav-link:hover {
+            color: #fff !important;
+            background: linear-gradient(90deg, #a78bfa 0%, #7c3aed 100%) !important;
+            transform: translateX(6px) scale(1.04);
+            box-shadow: 0 2px 8px rgba(124,58,237,0.10);
+        }
+        .card {
+            border: none;
+            box-shadow: 0 8px 36px 0 rgba(124,58,237,0.10) !important;
+            border-radius: 22px !important;
+            background: rgba(255,255,255,0.98) !important;
+            color: #222 !important;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+        .card:hover {
+            box-shadow: 0 16px 48px 0 rgba(124,58,237,0.18) !important;
+            transform: translateY(-2px) scale(1.01);
+        }
+        .stat-card, .stat-card-2, .stat-card-3, .stat-card-4 {
+            background: rgba(255,255,255,0.98) !important;
+            color: #222 !important;
+            border-radius: 22px !important;
+            box-shadow: 0 8px 36px 0 rgba(124,58,237,0.10) !important;
+            border: none !important;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+        .stat-card h6, .stat-card-2 h6, .stat-card-3 h6, .stat-card-4 h6,
+        .stat-card h3, .stat-card-2 h3, .stat-card-3 h3, .stat-card-4 h3,
+        .stat-card small, .stat-card-2 small, .stat-card-3 small, .stat-card-4 small {
+            color: #222 !important;
+        }
+        .stat-card i, .stat-card-2 i, .stat-card-3 i, .stat-card-4 i {
+            color: #7c3aed !important;
+            opacity: 0.8;
+        }
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+        .trainee-card {
+            border-left: 4px solid #667eea;
+        }
+        .course-card {
+            border-left: 4px solid #f093fb;
+        }
+        .session-card {
+            border-left: 4px solid #4facfe;
+        }
+        .progress-bar {
+            height: 8px;
+            border-radius: 4px;
+        }
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .notification-item {
+            border-left: 4px solid #667eea;
+            background: #f8f9fa;
+        }
+        .notification-item.warning {
+            border-left-color: #ffc107;
+        }
+        .notification-item.success {
+            border-left-color: #28a745;
+        }
+        .notification-item.danger {
+            border-left-color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 sidebar p-0">
+                <div class="p-3">
+                    <h4 class="text-white mb-4">
+                        <i class="fas fa-graduation-cap me-2"></i>TrainerPro
+                    </h4>
+                    <div class="text-center mb-4">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=80&h=80&fit=crop&crop=face" 
+                             class="rounded-circle" width="60" height="60" alt="Profile">
+                        <h6 class="text-white mt-2 mb-0">Dr. Sarah Johnson</h6>
+                        <small class="text-white-50">Leadership Trainer</small>
+                    </div>
+                </div>
+                <nav class="nav flex-column px-3">
+                    <a class="nav-link active" href="#" onclick="showSection('dashboard')">
+                        <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                    </a>
+                    <a class="nav-link" href="#" onclick="showSection('trainees')">
+                        <i class="fas fa-users me-2"></i>Students
+                    </a>
+                    <a class="nav-link" href="#" onclick="showSection('courses')">
+                        <i class="fas fa-book me-2"></i>Courses
+                    </a>
+                    <a class="nav-link" href="#" onclick="showSection('sessions')">
+                        <i class="fas fa-calendar me-2"></i>Sessions
+                    </a>
+                    <a class="nav-link" href="#" onclick="showSection('reports')">
+                        <i class="fas fa-chart-bar me-2"></i>Reports
+                    </a>
+                    <a class="nav-link" href="#" onclick="showSection('messages')">
+                        <i class="fas fa-comments me-2"></i>Messages
+                    </a>
+                    <a class="nav-link" href="#" onclick="showSection('settings')">
+                        <i class="fas fa-cog me-2"></i>Settings
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10">
+                <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+                    <div class="container-fluid d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center gap-3">
+                            <button class="btn btn-outline-secondary d-md-none" type="button">
+                                <i class="fas fa-bars"></i>
+                            </button>
+                            <h3 class="mb-0 fw-bold" style="color:#7c3aed; letter-spacing:0.5px;">Trainer: Dr. Sarah Johnson</h3>
+                        </div>
+                        <div class="navbar-nav ms-auto d-flex align-items-center">
+                            <div class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                    <i class="fas fa-bell"></i>
+                                    <span class="badge bg-danger rounded-pill">3</span>
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#">New trainee enrolled</a></li>
+                                    <li><a class="dropdown-item" href="#">Session starting in 30 min</a></li>
+                                    <li><a class="dropdown-item" href="#">Course deadline approaching</a></li>
+                                </ul>
+                            </div>
+                            <div class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=30&h=30&fit=crop&crop=face" 
+                                         class="rounded-circle me-2" alt="Profile">
+                                    Dr. Sarah Johnson
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#">Profile</a></li>
+                                    <li><a class="dropdown-item" href="#">Settings</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="#">Logout</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+
+                <!-- Dashboard Section -->
+                <div id="dashboard" class="content-section active">
+                    <div class="p-4">
+                        <h2 class="mb-4">Dashboard Overview</h2>
+                        
+                        <!-- Stats Cards -->
+                        <div class="row mb-4">
+                            <div class="col-md-3 mb-3">
+                                <div class="card stat-card">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <h6 class="card-title">Total Trainees</h6>
+                                                <h3 class="mb-0">25</h3>
+                                                <small>+12% from last month</small>
+                                            </div>
+                                            <i class="fas fa-users fa-2x opacity-50"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <div class="card stat-card-2">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <h6 class="card-title">Active Courses</h6>
+                                                <h3 class="mb-0">8</h3>
+                                                <small>3 new this week</small>
+                                            </div>
+                                            <i class="fas fa-book fa-2x opacity-50"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <div class="card stat-card-3">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <h6 class="card-title">Completed</h6>
+                                                <h3 class="mb-0">12</h3>
+                                                <small>85% completion rate</small>
+                                            </div>
+                                            <i class="fas fa-check-circle fa-2x opacity-50"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <div class="card stat-card-4">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <h6 class="card-title">Sessions</h6>
+                                                <h3 class="mb-0">5</h3>
+                                                <small>This week</small>
+                                            </div>
+                                            <i class="fas fa-calendar fa-2x opacity-50"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Charts Row -->
+                        <div class="row mb-4">
+                            <div class="col-md-8">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="card-title mb-0">Course Progress Trends</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="chart-container">
+                                            <canvas id="progressChart"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="card-title mb-0">Attendance Rate</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="chart-container">
+                                            <canvas id="attendanceChart"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activity -->
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="card-title mb-0">Recent Trainees</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="table-responsive">
+                                            <table class="table table-hover">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Name</th>
+                                                        <th>Course</th>
+                                                        <th>Progress</th>
+                                                        <th>Status</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>
+                                                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=30&h=30&fit=crop&crop=face" 
+                                                                 class="rounded-circle me-2" alt="Avatar">
+                                                            John Smith
+                                                        </td>
+                                                        <td>Leadership Fundamentals</td>
+                                                        <td>
+                                                            <div class="progress progress-sm">
+                                                                <div class="progress-bar" style="width: 85%"></div>
+                                                            </div>
+                                                            <small class="text-muted">85%</small>
+                                                        </td>
+                                                        <td><span class="badge bg-success">Excellent</span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>
+                                                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=30&h=30&fit=crop&crop=face" 
+                                                                 class="rounded-circle me-2" alt="Avatar">
+                                                            Emily Davis
+                                                        </td>
+                                                        <td>Team Management</td>
+                                                        <td>
+                                                            <div class="progress progress-sm">
+                                                                <div class="progress-bar" style="width: 72%"></div>
+                                                            </div>
+                                                            <small class="text-muted">72%</small>
+                                                        </td>
+                                                        <td><span class="badge bg-primary">Good</span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>
+                                                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=30&h=30&fit=crop&crop=face" 
+                                                                 class="rounded-circle me-2" alt="Avatar">
+                                                            Michael Brown
+                                                        </td>
+                                                        <td>Communication Skills</td>
+                                                        <td>
+                                                            <div class="progress progress-sm">
+                                                                <div class="progress-bar" style="width: 45%"></div>
+                                                            </div>
+                                                            <small class="text-muted">45%</small>
+                                                        </td>
+                                                        <td><span class="badge bg-warning">Average</span></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="card-title mb-0">Notifications</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="notification-item p-3 mb-3">
+                                            <h6 class="mb-1">Session Reminder</h6>
+                                            <p class="mb-1 small">Leadership session starts in 2 hours</p>
+                                            <small class="text-muted">2 hours ago</small>
+                                        </div>
+                                        <div class="notification-item warning p-3 mb-3">
+                                            <h6 class="mb-1">Course Deadline</h6>
+                                            <p class="mb-1 small">Team Management course ends in 3 days</p>
+                                            <small class="text-muted">1 day ago</small>
+                                        </div>
+                                        <div class="notification-item success p-3 mb-3">
+                                            <h6 class="mb-1">New Enrollment</h6>
+                                            <p class="mb-1 small">David Miller enrolled in Communication Skills</p>
+                                            <small class="text-muted">2 days ago</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trainees Section -->
+                <div id="trainees" class="content-section">
+                    <div class="p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2>Student Management</h2>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-plus me-2"></i>Add Student
+                            </button>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <div class="card trainee-card">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center mb-3">
+                                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=50&h=50&fit=crop&crop=face" 
+                                                 class="rounded-circle me-3" alt="Avatar">
+                                            <div>
+                                                <h6 class="mb-0">John Smith</h6>
+                                                <small class="text-muted">john.smith@company.com</small>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <small>Progress</small>
+                                                <small>85%</small>
+                                            </div>
+                                            <div class="progress progress-sm">
+                                                <div class="progress-bar" style="width: 85%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <span class="badge bg-success">Excellent</span>
+                                            <small class="text-muted">Last active: 2 hours ago</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="card trainee-card">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center mb-3">
+                                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=50&h=50&fit=crop&crop=face" 
+                                                 class="rounded-circle me-3" alt="Avatar">
+                                            <div>
+                                                <h6 class="mb-0">Emily Davis</h6>
+                                                <small class="text-muted">emily.davis@company.com</small>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <small>Progress</small>
+                                                <small>72%</small>
+                                            </div>
+                                            <div class="progress progress-sm">
+                                                <div class="progress-bar" style="width: 72%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <span class="badge bg-primary">Good</span>
+                                            <small class="text-muted">Last active: 1 day ago</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="card trainee-card">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center mb-3">
+                                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop&crop=face" 
+                                                 class="rounded-circle me-3" alt="Avatar">
+                                            <div>
+                                                <h6 class="mb-0">Michael Brown</h6>
+                                                <small class="text-muted">michael.brown@company.com</small>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <small>Progress</small>
+                                                <small>45%</small>
+                                            </div>
+                                            <div class="progress progress-sm">
+                                                <div class="progress-bar" style="width: 45%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <span class="badge bg-warning">Average</span>
+                                            <small class="text-muted">Last active: 3 days ago</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Courses Section -->
+                <div id="courses" class="content-section">
+                    <div class="p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2>Course Management</h2>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-plus me-2"></i>Create Course
+                            </button>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="card course-card">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Leadership Fundamentals</h5>
+                                        <p class="card-text">Essential leadership skills for new managers and team leads.</p>
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <span class="badge bg-success">Active</span>
+                                            <small class="text-muted">40 hours • 15 enrolled</small>
+                                        </div>
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <small>Progress</small>
+                                                <small>75%</small>
+                                            </div>
+                                            <div class="progress progress-sm">
+                                                <div class="progress-bar" style="width: 75%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <small class="text-muted">Jan 1 - Mar 1, 2024</small>
+                                            <button class="btn btn-sm btn-outline-primary">View Details</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <div class="card course-card">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Team Management Excellence</h5>
+                                        <p class="card-text">Advanced techniques for managing high-performing teams.</p>
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <span class="badge bg-warning">In Progress</span>
+                                            <small class="text-muted">30 hours • 12 enrolled</small>
+                                        </div>
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <small>Progress</small>
+                                                <small>60%</small>
+                                            </div>
+                                            <div class="progress progress-sm">
+                                                <div class="progress-bar" style="width: 60%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <small class="text-muted">Dec 15 - Feb 15, 2024</small>
+                                            <button class="btn btn-sm btn-outline-primary">View Details</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sessions Section -->
+                <div id="sessions" class="content-section">
+                    <div class="p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2>Session Scheduling</h2>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-plus me-2"></i>Schedule Session
+                            </button>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="card-title mb-0">Upcoming Sessions</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="list-group list-group-flush">
+                                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                                <div>
+                                                    <h6 class="mb-1">Leadership Fundamentals - Session 1</h6>
+                                                    <p class="mb-1 small text-muted">Dec 25, 2024 • 9:00 AM - 11:00 AM</p>
+                                                    <small class="text-muted">ConferenceBrocodeom A • 8 attendees</small>
+                                                </div>
+                                                <div>
+                                                    <span class="badge bg-primary me-2">Scheduled</span>
+                                                    <button class="btn btn-sm btn-outline-primary">Join</button>
+                                                </div>
+                                            </div>
+                                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                                <div>
+                                                    <h6 class="mb-1">Team Management Workshop</h6>
+                                                    <p class="mb-1 small text-muted">Dec 22, 2024 • 2:00 PM - 4:00 PM</p>
+                                                    <small class="text-muted">Training Center • 6 attendees</small>
+                                                </div>
+                                                <div>
+                                                    <span class="badge bg-success me-2">Completed</span>
+                                                    <button class="btn btn-sm btn-outline-secondary">View</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="card-title mb-0">Quick Stats</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="text-center mb-3">
+                                            <h3 class="text-primary">5</h3>
+                                            <small class="text-muted">Sessions This Week</small>
+                                        </div>
+                                        <div class="text-center mb-3">
+                                            <h3 class="text-success">85%</h3>
+                                            <small class="text-muted">Average Attendance</small>
+                                        </div>
+                                        <div class="text-center">
+                                            <h3 class="text-warning">12</h3>
+                                            <small class="text-muted">Total Hours</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reports Section -->
+                <div id="reports" class="content-section">
+                    <div class="p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2>Reports & Analytics</h2>
+                            <div>
+                                <button class="btn btn-outline-primary me-2">
+                                    <i class="fas fa-download me-2"></i>Export PDF
+                                </button>
+                                <button class="btn btn-primary">
+                                    <i class="fas fa-file-excel me-2"></i>Export Excel
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="card-title mb-0">Performance Overview</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="chart-container">
+                                            <canvas id="performanceChart"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="card-title mb-0">Key Metrics</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between">
+                                                <span>Completion Rate</span>
+                                                <strong>78%</strong>
+                                            </div>
+                                            <div class="progress progress-sm mt-1">
+                                                <div class="progress-bar" style="width: 78%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between">
+                                                <span>Average Score</span>
+                                                <strong>8.5/10</strong>
+                                            </div>
+                                            <div class="progress progress-sm mt-1">
+                                                <div class="progress-bar bg-success" style="width: 85%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between">
+                                                <span>Satisfaction</span>
+                                                <strong>92%</strong>
+                                            </div>
+                                            <div class="progress progress-sm mt-1">
+                                                <div class="progress-bar bg-info" style="width: 92%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Messages Section -->
+                <div id="messages" class="content-section">
+                    <div class="p-4">
+                        <h2 class="mb-4">Messages</h2>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="card-title mb-0">Conversations</h5>
+                                    </div>
+                                    <div class="card-body p-0">
+                                        <div class="list-group list-group-flush">
+                                            <div class="list-group-item">
+                                                <div class="d-flex align-items-center">
+                                                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" 
+                                                         class="rounded-circle me-3" alt="Avatar">
+                                                    <div class="flex-grow-1">
+                                                        <h6 class="mb-0">John Smith</h6>
+                                                        <small class="text-muted">Hi Dr. Johnson, I have a question...</small>
+                                                    </div>
+                                                    <span class="badge bg-primary rounded-pill">2</span>
+                                                </div>
+                                            </div>
+                                            <div class="list-group-item">
+                                                <div class="d-flex align-items-center">
+                                                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40&h=40&fit=crop&crop=face" 
+                                                         class="rounded-circle me-3" alt="Avatar">
+                                                    <div class="flex-grow-1">
+                                                        <h6 class="mb-0">Emily Davis</h6>
+                                                        <small class="text-muted">Thank you for the feedback!</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="card-title mb-0">Chat with John Smith</h5>
+                                    </div>
+                                    <div class="card-body" style="height: 400px; overflow-y: auto;">
+                                        <div class="message mb-3">
+                                            <div class="d-flex">
+                                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=30&h=30&fit=crop&crop=face" 
+                                                     class="rounded-circle me-2" alt="Avatar">
+                                                <div class="bg-light p-3 rounded">
+                                                    <p class="mb-0">Hi Dr. Johnson, I have a question about the leadership assignment.</p>
+                                                    <small class="text-muted">2:30 PM</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="message mb-3">
+                                            <div class="d-flex justify-content-end">
+                                                <div class="bg-primary text-white p-3 rounded">
+                                                    <p class="mb-0">Hi John! I'd be happy to help. What's your question?</p>
+                                                    <small class="opacity-75">2:32 PM</small>
+                                                </div>
+                                                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=30&h=30&fit=crop&crop=face" 
+                                                     class="rounded-circle ms-2" alt="Avatar">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" placeholder="Type a message...">
+                                            <button class="btn btn-primary" type="button">
+                                                <i class="fas fa-paper-plane"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Section -->
+                <div id="settings" class="content-section">
+                    <div class="p-4">
+                        <h2 class="mb-4">Settings</h2>
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="card-title mb-0">Profile Settings</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <form>
+                                            <div class="row mb-3">
+                                                <div class="col-md-6">
+                                                    <label class="form-label">Full Name</label>
+                                                    <input type="text" class="form-control" value="Dr. Sarah Johnson">
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label">Email</label>
+                                                    <input type="email" class="form-control" value="sarah.johnson@trainer.com">
+                                                </div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Specialization</label>
+                                                <input type="text" class="form-control" value="Leadership Development & Team Management">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Bio</label>
+                                                <textarea class="form-control" rows="3">Experienced corporate trainer with 10+ years in leadership development and team management training.</textarea>
+                                            </div>
+                                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="card-title mb-0">Preferences</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="form-check form-switch mb-3">
+                                            <input class="form-check-input" type="checkbox" id="emailNotifications" checked>
+                                            <label class="form-check-label" for="emailNotifications">
+                                                Email Notifications
+                                            </label>
+                                        </div>
+                                        <div class="form-check form-switch mb-3">
+                                            <input class="form-check-input" type="checkbox" id="pushNotifications" checked>
+                                            <label class="form-check-label" for="pushNotifications">
+                                                Push Notifications
+                                            </label>
+                                        </div>
+                                        <div class="form-check form-switch mb-3">
+                                            <input class="form-check-input" type="checkbox" id="darkMode">
+                                            <label class="form-check-label" for="darkMode">
+                                                Dark Mode
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navigation functionality
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked nav link
+            event.target.classList.add('active');
+        }
+
+        // Initialize charts when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Progress Chart
+            const progressCtx = document.getElementById('progressChart').getContext('2d');
+            new Chart(progressCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'Completed',
+                        data: [12, 15, 18, 22, 25, 28],
+                        borderColor: '#28a745',
+                        backgroundColor: 'rgba(40, 167, 69, 0.1)',
+                        tension: 0.4
+                    }, {
+                        label: 'In Progress',
+                        data: [8, 10, 12, 8, 10, 7],
+                        borderColor: '#ffc107',
+                        backgroundColor: 'rgba(255, 193, 7, 0.1)',
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            // Attendance Chart
+            const attendanceCtx = document.getElementById('attendanceChart').getContext('2d');
+            new Chart(attendanceCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Present', 'Absent', 'Late'],
+                    datasets: [{
+                        data: [85, 10, 5],
+                        backgroundColor: ['#28a745', '#dc3545', '#ffc107']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        }
+                    }
+                }
+            });
+
+            // Performance Chart
+            const performanceCtx = document.getElementById('performanceChart').getContext('2d');
+            new Chart(performanceCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Leadership', 'Team Mgmt', 'Communication', 'Project Mgmt'],
+                    datasets: [{
+                        label: 'Average Score',
+                        data: [8.5, 7.8, 9.2, 8.1],
+                        backgroundColor: ['#667eea', '#f093fb', '#4facfe', '#43e97b']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 10
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

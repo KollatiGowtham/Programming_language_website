@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CodeMaster Student Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Inter font for modern SaaS look -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    /* Modern Attractive Enhancements */
+    .sidebar {
+      background: rgba(255,255,255,0.85);
+      box-shadow: 0 8px 32px 0 rgba(124,58,237,0.13);
+      border-radius: 0 32px 32px 0;
+      border-right: 2px solid #e5e7eb;
+      backdrop-filter: blur(18px);
+    }
+    .sidebar nav a {
+      font-size: 1.12rem;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+    .sidebar nav a.active, .sidebar nav a:hover {
+      background: linear-gradient(90deg, #a78bfa 0%, #7c3aed 100%);
+      color: #fff !important;
+      transform: translateX(6px) scale(1.04);
+      box-shadow: 0 2px 8px rgba(124,58,237,0.10);
+    }
+    .overview-card, .glass-card, .card, .modal-content {
+      background: rgba(255,255,255,0.92);
+      border-radius: 22px;
+      box-shadow: 0 8px 36px 0 rgba(124,58,237,0.10);
+      border: none;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .overview-card:hover, .glass-card:hover, .card:hover {
+      box-shadow: 0 16px 48px 0 rgba(124,58,237,0.18);
+      transform: translateY(-2px) scale(1.01);
+    }
+    .btn, .btn-primary {
+      background: linear-gradient(90deg, #7c3aed 0%, #a78bfa 100%);
+      color: #fff !important;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(124,58,237,0.08);
+      transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+    .btn:hover, .btn-primary:hover {
+      background: linear-gradient(90deg, #a78bfa 0%, #7c3aed 100%);
+      color: #fff !important;
+      box-shadow: 0 4px 16px rgba(124,58,237,0.13);
+      transform: translateY(-1px) scale(1.03);
+    }
+    .dashboard-header {
+      background: rgba(255,255,255,0.85);
+      border-radius: 0 0 22px 22px;
+      box-shadow: 0 4px 24px 0 rgba(124,58,237,0.07);
+    }
+    .section-title {
+      color: #7c3aed !important;
+      text-shadow: 0 2px 8px #a78bfa22;
+    }
+    /* Responsive tweaks for attractiveness */
+    @media (max-width: 700px) {
+      .sidebar {
+        border-radius: 0 0 32px 32px;
+      }
+      .dashboard-header {
+        border-radius: 0 0 18px 18px;
+      }
+    }
+    html, body, h1, h2, h3, h4, h5, h6, p, span, div, td, th, label, input, textarea, select, a, li, ul, ol, strong, b, em, small {
+      color: #000 !important;
+    }
+    :root {
+      --primary: #7c3aed;
+      --primary-light: #a78bfa;
+      --success: #10b981;
+      --danger: #f43f5e;
+      --bg: linear-gradient(135deg, #fdf6e3 60%, #f5e8ff 100%, #e0f7fa 120%);
+      --sidebar-bg: rgba(255,255,255,0.96);
+      --sidebar-blur: blur(18px);
+      --glass: rgba(255,255,255,0.82);
+      --glass-dark: rgba(124,58,237,0.08);
+      --shadow: 0 8px 36px 0 rgba(124,58,237,0.13);
+      --radius: 22px;
+      --transition: 0.28s cubic-bezier(.4,2,.6,1);
+  --text: #000000;
+  --text-light: #222222;
+      --accent: #f59e42;
+      --accent2: #10b981;
+      --gradient: linear-gradient(135deg, #fdf6e3 60%, #f5e8ff 100%, #e0f7fa 120%);
+      --gradient2: linear-gradient(135deg, #fdf6e3 60%, #f5e8ff 100%, #e0f7fa 120%);
+      --gradient3: linear-gradient(135deg, #fdf6e3 60%, #f5e8ff 100%, #e0f7fa 120%);
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: var(--bg) !important;
+      color: var(--text);
+      scroll-behavior: smooth;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    /* Sidebar */
+    .sidebar {
+      background: var(--sidebar-bg);
+      backdrop-filter: var(--sidebar-blur);
+      box-shadow: 0 4px 32px 0 rgba(30,41,59,0.08);
+      border-right: 1.5px solid #e5e7eb;
+      min-width: 72px;
+      width: 220px;
+      transition: width var(--transition);
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 0;
+    }
+    .sidebar.collapsed {
+      width: 72px;
+    }
+    .sidebar .logo {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-align: center;
+      margin: 32px 0 24px 0;
+      letter-spacing: 1px;
+      user-select: none;
+      transition: opacity var(--transition);
+    }
+    .sidebar.collapsed .logo {
+      opacity: 0;
+      pointer-events: none;
+      height: 0;
+      margin: 0;
+    }
+    .sidebar nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .sidebar nav li {
+      margin-bottom: 4px;
+    }
+    .sidebar nav a {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 24px;
+      color: var(--text-light);
+      text-decoration: none;
+      border-radius: 12px;
+      font-size: 1.08rem;
+      font-weight: 500;
+      transition: background var(--transition), color var(--transition);
+      cursor: pointer;
+      margin: 0 8px;
+      position: relative;
+    }
+    .sidebar nav a.active, .sidebar nav a:hover {
+      background: var(--glass-dark);
+      color: var(--primary);
+    }
+    .sidebar nav i {
+      font-size: 1.4rem;
+      min-width: 28px;
+      text-align: center;
+    }
+    .sidebar .sidebar-label {
+      transition: opacity var(--transition);
+    }
+    .sidebar.collapsed .sidebar-label {
+      opacity: 0;
+      width: 0;
+      pointer-events: none;
+      display: none;
+    }
+    .sidebar-toggle {
+      position: absolute;
+      top: 18px;
+      right: -18px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 2px 8px 0 rgba(30,41,59,0.10);
+      border: none;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 20;
+      transition: background var(--transition);
+    }
+    .sidebar-toggle:hover {
+      background: var(--primary-light);
+      color: #fff;
+    }
+    /* Layout */
+    .dashboard-container {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      min-height: 100vh;
+      gap: 0;
+      background: var(--bg);
+    }
+    .sidebar.collapsed ~ .main-content {
+      margin-left: 72px !important;
+    }
+    @media (max-width: 900px) {
+      .dashboard-container {
+        grid-template-columns: 72px 1fr;
+      }
+      .sidebar .sidebar-label {
+        display: none;
+      }
+      .sidebar .logo {
+        display: none;
+      }
+    }
+    @media (max-width: 700px) {
+      .dashboard-container {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: fixed;
+        left: 0; top: 0; bottom: 0;
+        z-index: 100;
+        width: 72px;
+        height: 100vh;
+        transition: width 0.3s;
+      }
+      .sidebar.open {
+        width: 180px;
+      }
+      .main-content {
+        margin-left: 72px;
+      }
+    }
+    /* Header */
+    .dashboard-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 32px 36px 0 36px;
+      background: transparent;
+      position: relative;
+      z-index: 2;
+    }
+    .dashboard-header .profile {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--glass);
+      border-radius: 12px;
+      padding: 6px 16px 6px 6px;
+      box-shadow: 0 2px 12px 0 rgba(30,41,59,0.08);
+    }
+    .dashboard-header .profile-img {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid var(--primary);
+      background: #fff;
+      box-shadow: 0 2px 12px 0 rgba(108,99,255,0.12);
+    }
+    .dashboard-header .profile-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .dashboard-header .profile-info .name {
+      font-weight: 600;
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+    .dashboard-header .profile-info .status {
+      font-size: 0.97rem;
+      color: var(--text-light);
+    }
+    .dashboard-header .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .dashboard-header .search-bar {
+      background: var(--glass);
+      border-radius: 8px;
+      border: 1.5px solid #e5e7eb;
+      padding: 6px 14px;
+      font-size: 1rem;
+      color: var(--text);
+      outline: none;
+      transition: border var(--transition);
+      width: 180px;
+    }
+    .dashboard-header .search-bar:focus {
+      border: 1.5px solid var(--primary);
+    }
+    .dashboard-header .notif-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--primary);
+      cursor: pointer;
+      transition: color var(--transition);
+      position: relative;
+    }
+    .dashboard-header .notif-btn .notif-dot {
+      position: absolute;
+      top: 4px; right: 4px;
+      width: 8px; height: 8px;
+      background: var(--danger);
+      border-radius: 50%;
+      border: 2px solid #fff;
+    }
+    /* Main Content */
+    .main-content {
+      padding: 0 36px 36px 36px;
+      min-height: 100vh;
+      background: transparent;
+      transition: margin-left 0.3s;
+      margin-left: 0;
+      position: relative;
+      z-index: 1;
+    }
+    @media (max-width: 700px) {
+      .main-content {
+        padding: 0 8px 24px 8px;
+        margin-left: 72px;
+      }
+    }
+    /* Section Title */
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin: 24px 0 18px 0;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+    }
+    /* Dashboard Overview Cards */
+    .overview-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    .overview-card {
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--glass);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1.5px solid #e5e7eb;
+      position: relative;
+      overflow: hidden;
+      min-height: 120px;
+      transition: box-shadow var(--transition), transform var(--transition);
+      cursor: pointer;
+      animation: fadeIn 0.7s;
+    }
+    .overview-card:hover {
+      box-shadow: 0 12px 36px 0 rgba(30,41,59,0.13);
+      transform: translateY(-2px) scale(1.03);
+    }
+    .overview-card .icon {
+      font-size: 2.3rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+      opacity: 0.9;
+    }
+    .overview-card .stat {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+      letter-spacing: 1px;
+    }
+    .overview-card .desc {
+      font-size: 1.07rem;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+    /* Animated Progress Bar */
+    .progress-bar-outer {
+      width: 100%;
+      height: 16px;
+      background: #e5e7eb;
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 8px 0 0 0;
+      position: relative;
+    }
+    .progress-bar-inner {
+      height: 100%;
+      background: var(--gradient2);
+      border-radius: 8px;
+      width: 0;
+      transition: width 1.2s cubic-bezier(.4,2,.6,1);
+      position: relative;
+    }
+    .progress-bar-label {
+      position: absolute;
+      right: 12px;
+      top: 0;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--primary);
+      z-index: 2;
+    }
+    /* Section Cards */
+    .section-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    /* Table Styles */
+    .glass-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--glass);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      font-size: 1rem;
+    }
+    .glass-table th, .glass-table td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .glass-table th {
+      background: #f1f5f9;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .glass-table tr:nth-child(even) td {
+      background: #f9fafb;
+    }
+    .glass-table tr:last-child td {
+      border-bottom: none;
+    }
+    .glass-table tr:hover td {
+      background: #e0e7ef;
+      transition: background 0.2s;
+    }
+
+    .glass-card {
+      background: rgba(255,255,255,0.96);
+      border-radius: 22px;
+      box-shadow: 0 6px 28px 0 rgba(30,41,59,0.10);
+      padding: 32px 28px;
+      border: 1.5px solid #e5e7eb;
+      margin-bottom: 0;
+      transition: box-shadow 0.35s cubic-bezier(.4,2,.6,1), transform 0.25s cubic-bezier(.4,2,.6,1);
+      position: relative;
+      overflow: hidden;
+      animation: fadeInUp 0.8s;
+    }
+    .glass-card:hover {
+      box-shadow: 0 18px 48px 0 rgba(30,41,59,0.16);
+      transform: translateY(-8px) scale(1.045);
+  background: var(--bg);
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInSection {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .main-content section {
+      animation: fadeInSection 0.7s;
+    }
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 8px 22px;
+      border-radius: 999px;
+      background: var(--gradient);
+      color: #fff;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      box-shadow: 0 2px 8px 0 rgba(30,41,59,0.08);
+      transition: background 0.18s, transform 0.18s, box-shadow 0.18s;
+      outline: none;
+      margin: 2px 0;
+      letter-spacing: 0.5px;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+    .btn:hover, .btn:focus {
+      background: var(--gradient2);
+      box-shadow: 0 4px 16px 0 rgba(30,41,59,0.13);
+      transform: translateY(-2px) scale(1.04);
+    }
+    .btn-secondary {
+      background: linear-gradient(135deg, #fdf6e3 60%, #f5e8ff 100%, #e0f7fa 120%);
+      color: #fff;
+    }
+    .btn-danger {
+      background: linear-gradient(135deg, #fdf6e3 60%, #f5e8ff 100%, #e0f7fa 120%);
+      color: #fff;
+    }
+    .btn-icon {
+      padding: 8px 12px;
+      font-size: 1.2rem;
+      border-radius: 50%;
+      background: var(--glass);
+      color: var(--primary);
+      border: 1.5px solid #e5e7eb;
+      margin-right: 8px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-icon:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+    /* Calendar */
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      background: var(--glass);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 0.98rem;
+      box-shadow: var(--shadow);
+    }
+    .calendar-day {
+      text-align: center;
+      padding: 8px 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text);
+      font-weight: 500;
+      position: relative;
+    }
+    .calendar-day.today {
+      background: var(--primary);
+      color: #fff;
+      font-weight: bold;
+      box-shadow: 0 2px 8px 0 rgba(37,99,235,0.12);
+    }
+    .calendar-day.upcoming {
+      background: var(--success);
+      color: #fff;
+      font-weight: bold;
+      box-shadow: 0 2px 8px 0 rgba(34,197,94,0.12);
+      animation: pulse 1.2s infinite alternate;
+    }
+    .calendar-day.event::after {
+      content: '';
+      display: block;
+      width: 7px; height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: absolute;
+      bottom: 5px; left: 50%;
+      transform: translateX(-50%);
+    }
+    @keyframes pulse {
+      0% { filter: brightness(1); }
+      100% { filter: brightness(1.15); }
+    }
+    /* Accordion */
+    .accordion {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: var(--glass);
+      margin-bottom: 24px;
+    }
+    .accordion-item {
+      border-bottom: 1px solid #e5e7eb;
+      transition: background 0.2s;
+    }
+    .accordion-item:last-child {
+      border-bottom: none;
+    }
+    .accordion-header {
+      padding: 14px 18px;
+      cursor: pointer;
+      background: transparent;
+      font-weight: 600;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.2s;
+      user-select: none;
+    }
+    .accordion-header:hover {
+      background: #f1f5f9;
+    }
+    .accordion-content {
+      padding: 12px 18px 18px 48px;
+      display: none;
+      background: transparent;
+      color: var(--text-light);
+      font-size: 1rem;
+      animation: fadeIn 0.4s;
+    }
+    .accordion-item.active .accordion-content {
+      display: block;
+    }
+    .accordion-header i {
+      transition: transform 0.3s;
+    }
+    .accordion-item.active .accordion-header i {
+      transform: rotate(180deg);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-8px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    /* Message Inbox */
+    .inbox {
+      background: var(--glass);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 0;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+    .inbox-message {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px 18px;
+      border-bottom: 1px solid #e5e7eb;
+      background: transparent;
+      transition: background 0.2s;
+    }
+    .inbox-message:last-child {
+      border-bottom: none;
+    }
+    .inbox-message .avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #fff;
+      border: 1.5px solid #e5e7eb;
+    }
+    .inbox-message .msg-content {
+      flex: 1;
+    }
+    .inbox-message .msg-sender {
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+    .inbox-message .msg-text {
+      color: var(--text);
+      font-size: 0.98rem;
+      margin: 2px 0 0 0;
+    }
+    .inbox-message .msg-time {
+      font-size: 0.92rem;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+    /* Notification Panel */
+    .notification-panel {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      pointer-events: none;
+      align-items: flex-end;
+    }
+    .notification {
+      background: var(--glass);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 18px 28px;
+      color: var(--text);
+      font-weight: 600;
+      min-width: 220px;
+      border: 1.5px solid #e5e7eb;
+      animation: fadeIn 0.5s, slideIn 0.5s;
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      opacity: 1;
+      transition: opacity 0.5s, transform 0.5s;
+    }
+    .notification .bi {
+      font-size: 1.5rem;
+      margin-right: 8px;
+      color: var(--primary);
+    }
+    @keyframes slideIn {
+      from { transform: translateY(40px);}
+      to { transform: translateY(0);}
+    }
+    /* Profile Form */
+    .profile-form {
+      background: var(--glass);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px 32px;
+      max-width: 480px;
+      margin: 0 auto 24px auto;
+    }
+    .profile-form label {
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 4px;
+      display: block;
+    }
+    .profile-form input, .profile-form select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1.5px solid #e5e7eb;
+      background: #f9fafb;
+      margin-bottom: 16px;
+      font-size: 1rem;
+      color: var(--text);
+      transition: border 0.2s;
+    }
+    .profile-form input:focus, .profile-form select:focus {
+      border: 1.5px solid var(--primary);
+      outline: none;
+    }
+    .profile-form .profile-pic-upload {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .profile-form .profile-pic {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid var(--primary);
+      background: #fff;
+    }
+    /* --- Modern Courses Grid --- */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+      margin: 32px 0 0 0;
+      padding: 0;
+    }
+    .course-card-modern {
+      background: var(--glass);
+      border-radius: 20px;
+      box-shadow: 0 6px 28px 0 rgba(30,41,59,0.10);
+      padding: 36px 18px 22px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: box-shadow 0.28s, border 0.28s, transform 0.22s;
+      position: relative;
+      min-height: 180px;
+      animation: fadeInUp 0.7s;
+    }
+    .course-card-modern:hover {
+      box-shadow: 0 14px 40px 0 #43e97b33;
+      border: 2px solid #43e97b;
+      transform: translateY(-6px) scale(1.035);
+      background: var(--gradient);
+    }
+    .course-card-modern .video-icon {
+      font-size: 2.8rem;
+      color: #ff6a00;
+      background: #fff6e6;
+      border-radius: 50%;
+      width: 64px; height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 12px 0 #ff6a0033;
+      transition: background 0.2s, color 0.2s;
+    }
+    .course-card-modern:hover .video-icon {
+      color: #fff;
+      background: #ff6a00;
+      box-shadow: 0 4px 18px 0 #ff6a00aa;
+    }
+    .course-card-modern .course-name {
+      font-size: 1.13rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-align: center;
+      margin-bottom: 0;
+      letter-spacing: 0.2px;
+      transition: color 0.2s;
+    }
+    .course-card-modern:hover .course-name {
+      color: #fff;
+    }
+    /* Modal Styles */
+    .course-modal-bg {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(35,41,70,0.18);
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.4s;
+    }
+    .course-modal {
+      background: var(--glass);
+      border-radius: 22px;
+      box-shadow: 0 8px 36px 0 #43e97b33;
+      padding: 38px 32px 32px 32px;
+      min-width: 320px;
+      max-width: 95vw;
+      border: 2.5px solid #43e97b;
+      text-align: center;
+      animation: popIn 0.6s cubic-bezier(.4,2,.6,1);
+      position: relative;
+      transform: scale(1);
+      opacity: 1;
+      transition: transform 0.22s, opacity 0.22s;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px; right: 18px;
+      background: none;
+      border: none;
+      font-size: 2.1rem;
+      color: #ff6a00;
+      cursor: pointer;
+      z-index: 2;
+      transition: color 0.2s;
+    }
+    .modal-close:hover {
+      color: #fa8bff;
+    }
+    .modal-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+      background: var(--gradient2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-fill-color: transparent;
+    }
+    .modal-desc {
+      color: var(--text-light);
+      font-size: 1.05rem;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .modal-meeting {
+      background: #e0f7fa;
+      border-radius: 12px;
+      padding: 18px 12px;
+      margin: 0 auto 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 2px 12px 0 #43e97b33;
+      max-width: 320px;
+      animation: fadeInSection 0.7s;
+    }
+    .meeting-label {
+      font-weight: 600;
+      color: #43e97b;
+      margin-bottom: 8px;
+      font-size: 1.08rem;
+    }
+    .modal-meeting-link {
+      margin-top: 4px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #43e97b 0%, #ff6a00 100%);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 28px;
+      box-shadow: 0 2px 8px 0 #43e97b33;
+      transition: background 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+    .modal-meeting-link:hover {
+      background: linear-gradient(90deg, #ff6a00 0%, #43e97b 100%);
+      transform: scale(1.06);
+    }
+    @media (max-width: 700px) {
+      .courses-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .course-modal {
+        padding: 18px 6vw 18px 6vw;
+        min-width: 0;
+      }
+    }
+    @media (max-width: 500px) {
+      .courses-grid {
+        grid-template-columns: 1fr;
+      }
+      .course-modal {
+        padding: 10px 2vw 10px 2vw;
+      }
+    }
+    /* --- End Modern Courses Grid --- */
+    /* --- Courses Section Enhancements --- */
+    .course-card {
+      border: 2.5px solid transparent;
+      background-clip: padding-box, border-box;
+      background-origin: padding-box, border-box;
+      background-image: linear-gradient(white, white), var(--gradient3);
+      box-shadow: 0 8px 32px 0 #2563eb22;
+      margin-bottom: 0;
+      transition: box-shadow 0.35s cubic-bezier(.4,2,.6,1), transform 0.25s cubic-bezier(.4,2,.6,1);
+      animation: fadeInUp 0.8s, borderGlow 2.5s infinite alternate;
+      overflow: visible;
+      position: relative;
+    }
+    .animated-card:hover {
+      box-shadow: 0 18px 48px 0 rgba(30,41,59,0.16);
+      transform: translateY(-8px) scale(1.045);
+      background: var(--bg);
+    }
+    .course-title {
+      margin: 0 0 8px 0;
+      font-size: 1.18rem;
+      font-weight: 700;
+      background: var(--gradient2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-fill-color: transparent;
+      letter-spacing: 0.2px;
+      animation: fadeIn 0.7s;
+    }
+    .course-trainer {
+      color: var(--text-light);
+      margin-bottom: 8px;
+      font-weight: 500;
+      font-size: 1.01rem;
+    }
+    .course-dates {
+      color: #888;
+      font-size: 0.98rem;
+      margin-bottom: 2px;
+    }
+    .course-progress-bar {
+      margin-top: 14px;
+      position: relative;
+      animation: fadeInSection 0.7s;
+    }
+    .course-actions {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      animation: fadeIn 1.1s;
+    }
+    /* --- End Courses Section Enhancements --- */
+    /* --- Classes Section Enhancements --- */
+    .section-title-gradient {
+      background: var(--gradient2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-fill-color: transparent;
+      animation: fadeInSection 0.8s;
+    }
+    .card-header-animated {
+      font-weight: 700;
+      font-size: 1.13rem;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #fdf6e3 60%, #f5e8ff 100%, #e0f7fa 120%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-fill-color: transparent;
+      letter-spacing: 0.5px;
+      animation: fadeIn 0.7s;
+    }
+    .card-animated-border {
+      border: 2.5px solid transparent;
+      background-clip: padding-box, border-box;
+      background-origin: padding-box, border-box;
+      background-image: linear-gradient(white, white), var(--gradient3);
+      animation: borderGlow 2.5s infinite alternate;
+    }
+    @keyframes borderGlow {
+      0% { box-shadow: 0 0 0 0 #f43f5e33; border-color: #2563eb; }
+      50% { box-shadow: 0 0 16px 0 #22c55e44; border-color: #22c55e; }
+      100% { box-shadow: 0 0 0 0 #f43f5e33; border-color: #f43f5e; }
+    }
+    .calendar-animated .calendar-day {
+      transition: background 0.3s, color 0.3s, transform 0.3s;
+      position: relative;
+    }
+    .calendar-animated .calendar-day.today {
+      background: linear-gradient(90deg, #2563eb 0%, #22c55e 100%);
+      color: #fff;
+      font-weight: bold;
+      box-shadow: 0 2px 8px 0 #2563eb33;
+      transform: scale(1.08);
+      animation: pulse 1.2s infinite alternate;
+    }
+    .calendar-animated .calendar-day.upcoming {
+      background: linear-gradient(90deg, #f59e42 0%, #f43f5e 100%);
+      color: #fff;
+      font-weight: bold;
+      box-shadow: 0 2px 8px 0 #f59e4233;
+      transform: scale(1.06);
+      animation: pulse 1.2s infinite alternate;
+    }
+    .calendar-animated .calendar-day.event::after {
+      background: var(--accent2);
+      box-shadow: 0 0 6px 0 #f59e42aa;
+    }
+    .next-meeting-card {
+      border-left: 6px solid #2563eb;
+      background: linear-gradient(120deg, #e0e7ef 60%, #f0e7ff 100%);
+      box-shadow: 0 8px 32px 0 #2563eb22;
+      animation: popIn 0.8s cubic-bezier(.4,2,.6,1);
+      overflow: visible;
+    }
+    .next-meeting-flex {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      animation: fadeInUp 0.7s;
+    }
+    .meeting-icon-animated {
+      font-size: 2.7rem;
+      color: #fff;
+      background: linear-gradient(135deg, #2563eb 0%, #22c55e 100%);
+      border-radius: 50%;
+      width: 56px; height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 16px 0 #2563eb33;
+      margin-right: 8px;
+      animation: bounceIn 1.1s;
+    }
+    .meeting-title {
+      font-weight: 700;
+      font-size: 1.18rem;
+      color: var(--primary);
+      margin-bottom: 2px;
+      letter-spacing: 0.2px;
+    }
+    .meeting-time {
+      color: var(--success);
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 2px;
+    }
+    .meeting-instructor {
+      color: #888;
+      font-size: 0.98rem;
+      margin-bottom: 2px;
+    }
+    .btn-join-animated {
+      background: linear-gradient(90deg, #22c55e 0%, #2563eb 100%);
+      box-shadow: 0 2px 16px 0 #22c55e33;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      animation: fadeIn 1.1s;
+      transition: background 0.22s, box-shadow 0.22s, transform 0.18s;
+    }
+    .btn-join-animated:hover, .btn-join-animated:focus {
+      background: linear-gradient(90deg, #2563eb 0%, #22c55e 100%);
+      box-shadow: 0 4px 24px 0 #2563eb44;
+      transform: scale(1.06);
+    }
+    .pop-in {
+      animation: popIn 0.8s cubic-bezier(.4,2,.6,1);
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.85) translateY(40px); }
+      80% { opacity: 1; transform: scale(1.04) translateY(-6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes bounceIn {
+      0% { transform: scale(0.7); }
+      60% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+    .recorded-list {
+      padding-left: 18px;
+      margin: 0;
+      list-style: none;
+    }
+    .recorded-list li {
+      margin-bottom: 8px;
+      animation: fadeIn 0.7s;
+    }
+    .recorded-list a {
+      color: var(--primary);
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.18s;
+    }
+    .recorded-list a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    /* --- End Classes Section Enhancements --- */
+    /* Login Modal */
+    .modal-bg {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(30,41,59,0.18);
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.4s;
+    }
+    .login-modal {
+      background: var(--glass);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 36px 32px 32px 32px;
+      min-width: 320px;
+      max-width: 95vw;
+      border: 1.5px solid #e5e7eb;
+      text-align: center;
+      animation: fadeIn 0.5s;
+    }
+    .login-modal h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      color: var(--primary);
+    }
+    .login-modal input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1.5px solid #e5e7eb;
+      background: #f9fafb;
+      margin-bottom: 14px;
+      font-size: 1rem;
+      color: var(--text);
+      transition: border 0.2s;
+    }
+    .login-modal input:focus {
+      border: 1.5px solid var(--primary);
+      outline: none;
+    }
+    .login-modal .btn {
+      width: 100%;
+      margin-top: 8px;
+    }
+    /* Session Timeout Popup */
+    .timeout-popup {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(30,41,59,0.10);
+      z-index: 999999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.4s;
+    }
+    .timeout-popup-inner {
+      background: var(--glass);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 32px 32px 24px 32px;
+      min-width: 320px;
+      max-width: 95vw;
+      border: 1.5px solid #e5e7eb;
+      text-align: center;
+      animation: fadeIn 0.5s;
+    }
+    .timeout-popup-inner h3 {
+      color: var(--danger);
+      margin-bottom: 12px;
+    }
+    /* Certificate Download */
+    .certificate-btn {
+      background: linear-gradient(90deg, #22c55e 0%, #06b6d4 100%);
+      color: #fff;
+      font-weight: 700;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 24px;
+      font-size: 1.1rem;
+      margin-top: 12px;
+      box-shadow: 0 2px 8px 0 rgba(34,197,94,0.12);
+      transition: background 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+    .certificate-btn:hover {
+      background: linear-gradient(90deg, #06b6d4 0%, #22c55e 100%);
+      transform: translateY(-2px) scale(1.04);
+    }
+    /* Responsive Tweaks */
+    @media (max-width: 600px) {
+      .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 24px 8px 0 8px;
+      }
+      .main-content {
+        padding: 0 2vw 24px 2vw;
+      }
+      .section-cards, .overview-cards {
+        grid-template-columns: 1fr;
+      }
+      .profile-form {
+        padding: 18px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <button class="sidebar-toggle" id="sidebarToggle" title="Toggle sidebar">
+        <i class="bi bi-chevron-double-left"></i>
+      </button>
+  <div class="logo">Brocode Portal</div>
+      <nav>
+        <ul>
+          <li><a class="active" data-section="dashboard"><i class="bi bi-speedometer2"></i> <span class="sidebar-label">Overview</span></a></li>
+          <li><a data-section="courses"><i class="bi bi-book"></i> <span class="sidebar-label">Courses</span></a></li>
+          <li><a data-section="payments"><i class="bi bi-credit-card"></i> <span class="sidebar-label">Billing</span></a></li>
+          <li><a data-section="classes"><i class="bi bi-camera-video"></i> <span class="sidebar-label">Live Classes</span></a></li>
+          <li><a data-section="tests"><i class="bi bi-file-earmark-text"></i> <span class="sidebar-label">Assessments</span></a></li>
+          <li><a data-section="notes"><i class="bi bi-journal-text"></i> <span class="sidebar-label">Materials</span></a></li>
+          <li><a data-section="messages"><i class="bi bi-chat-dots"></i> <span class="sidebar-label">Inbox</span></a></li>
+          <li><a data-section="profile"><i class="bi bi-person"></i> <span class="sidebar-label">Account</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+      <!-- Header -->
+      <header class="dashboard-header">
+        <div>
+          <span class="section-title" id="sectionTitle">Overview</span>
+        </div>
+        <div class="header-actions">
+          <input class="search-bar" placeholder="Search..." />
+          <button class="notif-btn" type="button" title="Notifications" onclick="showNotification('No new notifications!')">
+            <i class="bi bi-bell"></i>
+            <span class="notif-dot"></span>
+          </button>
+          <div class="profile">
+            <img src="/assets/img/pand.jpg" alt="Profile" class="profile-img" id="profilePic">
+            <div class="profile-info">
+              <span class="name" id="profileName">Kumar</span>
+              <span class="status" id="profileStatus">Beginner French – Month 3 of 6</span>
+            </div>
+          </div>
+        </div>
+      </header>
+      <!-- Sections -->
+      <section id="dashboardSection">
+        <div class="overview-cards">
+          <div class="overview-card glass-card">
+            <span class="icon"><i class="bi bi-calendar-check"></i></span>
+            <span class="stat" id="statClasses">18</span>
+            <span class="desc">Sessions Attended</span>
+          </div>
+          <div class="overview-card glass-card">
+            <span class="icon"><i class="bi bi-clipboard-check"></i></span>
+            <span class="stat" id="statTests">7</span>
+            <span class="desc">Assessments Completed</span>
+          </div>
+          <div class="overview-card glass-card">
+            <span class="icon"><i class="bi bi-bar-chart-line"></i></span>
+            <span class="stat" id="statAvgScore">84%</span>
+            <span class="desc">Average Score</span>
+          </div>
+          <div class="overview-card glass-card">
+            <span class="icon"><i class="bi bi-download"></i></span>
+            <span class="stat" id="statNotes">12</span>
+            <span class="desc">Materials Downloaded</span>
+          </div>
+        </div>
+        <div class="section-cards">
+          <div class="glass-card" style="min-width:220px;">
+            <h3 style="margin:0 0 8px 0;">Upcoming Events</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>Class: <b>French Conversation</b> <span style="color:var(--primary);">Tomorrow, 6:00 PM</span></li>
+              <li>Assessment: <b>Vocabulary Quiz</b> <span style="color:var(--success);">In 2 days</span></li>
+            </ul>
+          </div>
+          <div class="glass-card" style="min-width:220px;">
+            <h3 style="margin:0 0 8px 0;">Recent Activity</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>Completed <b>Lesson 7</b> <span style="color:var(--accent);">2 days ago</span></li>
+              <li>Scored <b>88%</b> in <b>Grammar Assessment</b></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <!-- My Courses -->
+      <section id="coursesSection" style="display:none;">
+        <div class="section-title section-title-gradient" style="display:flex;align-items:center;gap:18px;">
+          <span>Courses</span>
+          <select id="coursesDropdown" style="padding:7px 18px;border-radius:8px;border:1.5px solid var(--primary);font-size:1rem;">
+            <option value="my">My Courses</option>
+            <option value="all">All Courses</option>
+          </select>
+        </div>
+        <div class="courses-grid" id="coursesGrid"></div>
+        <div class="courses-grid" id="overallCoursesGrid" style="display:none;"></div>
+        <!-- Unified Course Details Modal -->
+        <div class="course-modal-bg" id="courseModalBg" style="display:none;">
+          <div class="course-modal" id="courseModal">
+            <button class="modal-close" id="closeCourseModal" title="Close">&times;</button>
+            <div class="modal-content">
+              <div class="modal-title" id="modalCourseTitle"></div>
+              <div class="modal-desc" id="modalCourseDesc"></div>
+              <div class="modal-badges" id="modalCourseBadges"></div>
+              <div class="modal-meeting" id="modalMeetingBlock" style="display:none;">
+                <span class="meeting-label">Live Meeting:</span>
+                <a href="#" target="_blank" class="btn modal-meeting-link" id="modalMeetingLink">Join Meeting</a>
+              </div>
+              <div class="modal-price" id="modalCoursePrice"></div>
+              <div class="modal-progress" id="modalCourseProgress" style="display:none;"></div>
+              <button class="btn" id="modalBuyBtn" style="display:none; margin-top:18px;">Buy Now</button>
+              <div id="modalPurchasedLabel" style="display:none; color:var(--success);font-weight:600;margin-top:18px;">Already Purchased</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Payments & Billing -->
+      <section id="paymentsSection" style="display:none;">
+        <div class="section-title" style="color:#000;">Billing & Payments</div>
+        <div class="glass-card" style="margin-bottom:24px; color:#000;">
+          <div style="font-weight:600; font-size:1.1rem; color:#000;">Current Subscription: <span style="color:#000;">Premium Student</span></div>
+          <div style="color:#000;">Valid until: <b>Jul 2025</b></div>
+          <button class="btn" onclick="showNotification('Renewal request sent!')">Renew Subscription</button>
+          <button class="btn btn-danger" onclick="showNotification('Refund request submitted!')">Request Refund</button>
+        </div>
+        <div class="glass-card" style="margin-bottom:24px; color:#000;">
+          <div style="font-weight:600; margin-bottom:8px; color:#000;">Payment Methods</div>
+          <button class="btn btn-icon" onclick="showNotification('Stripe payment coming soon!')"><i class="bi bi-credit-card-2-front"></i> Stripe</button>
+          <button class="btn btn-icon" onclick="showNotification('Razorpay payment coming soon!')"><i class="bi bi-currency-rupee"></i> Razorpay</button>
+          <button class="btn btn-icon" onclick="showNotification('PayPal payment coming soon!')"><i class="bi bi-paypal"></i> PayPal</button>
+        </div>
+        <div class="glass-card">
+          <div style="font-weight:600; margin-bottom:8px;">Payment History</div>
+          <table class="glass-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Method</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Jan 15, 2025</td><td>₹4,999</td><td>Stripe</td><td><span style="color:var(--success);font-weight:600;">Paid</span></td></tr>
+              <tr><td>Mar 10, 2025</td><td>₹2,499</td><td>PayPal</td><td><span style="color:var(--success);font-weight:600;">Paid</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <!-- Classes & Video Meetings -->
+      <section id="classesSection" style="display:none;">
+        <div class="section-title">Live Classes & Meetings</div>
+        <div class="glass-card" style="margin-bottom:24px;">
+          <div style="font-weight:600; margin-bottom:8px;">Upcoming Sessions</div>
+          <div class="calendar" id="calendar"></div>
+        </div>
+        <div class="glass-card" style="margin-bottom:24px;">
+          <div style="font-weight:600; margin-bottom:8px;">Next Live Meeting</div>
+          <div style="display:flex;align-items:center;gap:16px;">
+            <span class="meeting-icon-animated"><i class="bi bi-camera-video" style="font-size:2rem;color:var(--primary);"></i></span>
+            <div>
+              <div class="meeting-title">French Conversation Practice</div>
+              <div class="meeting-time">Tomorrow, 6:00 PM</div>
+              <div class="meeting-instructor">Instructor: Jean Martin</div>
+              <div style="margin-top:12px;">
+                <a href="https://meet.google.com/abc-defg-hij" target="_blank" class="btn btn-join-animated">Join Session</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="glass-card card-animated-border">
+          <div class="card-header-animated">Recorded Sessions</div>
+          <ul class="recorded-list">
+            <li><a href="#" onclick="showNotification('Video playback coming soon!')"><i class="bi bi-play-circle"></i> Lesson 5: Pronunciation</a></li>
+            <li><a href="#" onclick="showNotification('Video playback coming soon!')"><i class="bi bi-play-circle"></i> Lesson 4: Greetings</a></li>
+          </ul>
+        </div>
+      </section>
+      <!-- Tests & Assessments -->
+      <section id="testsSection" style="display:none;">
+        <div class="section-title">Assessments</div>
+        <div class="section-cards">
+          <div class="glass-card">
+            <div style="font-weight:600;">Daily Quiz</div>
+            <button class="btn" onclick="showNotification('Quiz started!')">Start Quiz</button>
+          </div>
+          <div class="glass-card">
+            <div style="font-weight:600;">Weekly Assessment</div>
+            <div style="color:var(--text-light);">Next: <b>Sunday</b></div>
+            <button class="btn" onclick="showNotification('Weekly assessment will open soon!')">View Details</button>
+          </div>
+          <div class="glass-card">
+            <div style="font-weight:600;">Monthly Exam</div>
+            <div style="color:var(--text-light);">Next: <b>30th Sep</b></div>
+            <button class="btn" onclick="showNotification('Monthly exam will open soon!')">View Details</button>
+          </div>
+        </div>
+        <div class="glass-card" style="margin-bottom:24px;">
+          <div style="font-weight:600; margin-bottom:8px;">Assessment History</div>
+          <canvas id="scoreChart" width="420" height="120" style="width:100%;max-width:480px;"></canvas>
+        </div>
+        <div class="glass-card" style="text-align:center;">
+          <div style="font-weight:600;">Course Certificate</div>
+          <button class="certificate-btn" onclick="showNotification('Certificate download coming soon!')"><i class="bi bi-award"></i> Download Certificate</button>
+        </div>
+      </section>
+      <!-- Notes & Materials -->
+      <section id="notesSection" style="display:none;">
+        <div class="section-title">Study Materials</div>
+        <div class="accordion" id="notesAccordion">
+          <!-- JS will populate notes -->
+        </div>
+      </section>
+      <!-- Messages & Notifications -->
+      <section id="messagesSection" style="display:none;">
+        <div class="section-title">Inbox</div>
+        <div class="inbox" id="inbox">
+          <!-- JS will populate messages -->
+        </div>
+      </section>
+      <!-- Profile & Settings -->
+      <section id="profileSection" style="display:none;">
+        <div class="section-title">Account Settings</div>
+        <form class="profile-form" id="profileForm" autocomplete="off">
+          <div class="profile-pic-upload">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Profile" class="profile-pic" id="profilePicEdit">
+            <input type="file" accept="image/*" id="profilePicInput" style="display:none;">
+            <button type="button" class="btn btn-secondary" onclick="document.getElementById('profilePicInput').click()">Change Photo</button>
+          </div>
+          <label for="nameInput">Full Name</label>
+          <input type="text" id="nameInput" value="Alex Martin" required>
+          <label for="emailInput">Email Address</label>
+          <input type="email" id="emailInput" value="alex.martin@frenchpro.com" required>
+          <label for="phoneInput">Phone Number</label>
+          <input type="tel" id="phoneInput" value="+91 9876543210">
+          <label for="langInput">Preferred Language</label>
+          <select id="langInput">
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+            <option value="fr">French</option>
+          </select>
+          <label for="passwordInput">Change Password</label>
+          <input type="password" id="passwordInput" placeholder="Enter new password">
+          <button class="btn" type="submit">Save Changes</button>
+        </form>
+      </section>
+    </main>
+  </div>
+  <!-- Notification Panel -->
+  <div class="notification-panel" id="notificationPanel"></div>
+  <!-- Login Modal -->
+  <div class="modal-bg" id="loginModal" style="display:none;">
+    <div class="login-modal">
+  <h2>Student Login</h2>
+  <input type="email" id="loginEmail" placeholder="Email Address" required>
+  <input type="password" id="loginPassword" placeholder="Password" required>
+  <input type="text" id="loginOTP" placeholder="Enter OTP" maxlength="6" style="display:none;">
+  <button class="btn" id="loginBtn">Sign In</button>
+  <div id="loginMsg" style="color:var(--danger);margin-top:8px;font-size:0.98rem;"></div>
+    </div>
+  </div>
+  <!-- Session Timeout Popup -->
+  <div class="timeout-popup" id="timeoutPopup" style="display:none;">
+    <div class="timeout-popup-inner">
+  <h3>Session Expired</h3>
+  <p>Your session has expired for security reasons.</p>
+  <button class="btn" onclick="logout()">Sign In Again</button>
+    </div>
+  </div>
+  <script>
+    // --- Courses Data (with purchase, price, badges) ---
+    const allCourses = [
+      {
+        name: "Beginner French A1",
+        description: "A foundational course covering basic French grammar, vocabulary, and conversation skills. Perfect for absolute beginners.",
+        meeting: "https://meet.google.com/abc-defg-hij",
+        price: 99,
+        purchased: true,
+        badges: ["Popular"]
+      },
+      {
+        name: "French Conversation Practice",
+        description: "Interactive sessions focused on improving your spoken French through real-life scenarios and group discussions.",
+        meeting: "https://meet.google.com/xyz-uvw-abd",
+        price: 129,
+        purchased: false,
+        badges: ["New"]
+      },
+      {
+        name: "French for Travelers",
+        description: "Learn essential phrases and cultural tips for traveling in French-speaking countries. Includes role-play and travel scenarios.",
+        meeting: "https://meet.google.com/travel-french",
+        price: 79,
+        purchased: false,
+        badges: ["Certificate"]
+      }
+    ];
+
+    // --- Render My Courses Grid ---
+    function renderCoursesGrid() {
+      const grid = document.getElementById('coursesGrid');
+      grid.innerHTML = '';
+      allCourses.forEach((course, idx) => {
+        if (!course.purchased) return;
+        const card = document.createElement('div');
+        card.className = 'course-card-modern';
+        card.innerHTML = `
+          <span class="video-icon"><i class="bi bi-play-circle"></i></span>
+          <div class="course-name">${course.name}</div>
+          <div class="course-badges">
+            ${course.badges.map(b=>`<span class="badge badge-${b.toLowerCase()}">${b}</span>`).join('')}
+          </div>
+          <div class="course-price">Purchased</div>
+        `;
+        card.onclick = () => openCourseModal(idx);
+        grid.appendChild(card);
+      });
+    }
+
+    // --- Render Overall Courses Grid ---
+    function renderOverallCoursesGrid() {
+      const grid = document.getElementById('overallCoursesGrid');
+      grid.innerHTML = '';
+      allCourses.forEach((course, idx) => {
+        const card = document.createElement('div');
+        card.className = 'course-card-modern';
+        card.innerHTML = `
+          <span class="video-icon"><i class="bi bi-book"></i></span>
+          <div class="course-name">${course.name}</div>
+          <div class="course-badges">
+            ${course.badges.map(b=>`<span class="badge badge-${b.toLowerCase()}">${b}</span>`).join('')}
+          </div>
+          <div class="course-price">${course.purchased ? '<span class="badge badge-success">Purchased</span>' : `€${course.price}`}</div>
+          <button class="btn btn-buy" style="${course.purchased ? 'display:none;' : ''}" onclick="event.stopPropagation(); openCourseModal(${idx}, true);">Buy Now</button>
+        `;
+        card.onclick = () => openCourseModal(idx, false);
+        grid.appendChild(card);
+      });
+    }
+
+    // --- Unified Course Modal Logic ---
+    function openCourseModal(idx, showBuy) {
+      const course = allCourses[idx];
+      document.getElementById('modalCourseTitle').textContent = course.name;
+      document.getElementById('modalCourseDesc').textContent = course.description;
+      // Badges
+      document.getElementById('modalCourseBadges').innerHTML = course.badges.map(b=>`<span class='badge badge-${b.toLowerCase()}'>${b}</span>`).join(' ');
+      // Meeting link (only if purchased)
+      const meetingBlock = document.getElementById('modalMeetingBlock');
+      if (course.purchased) {
+        meetingBlock.style.display = '';
+        const link = document.getElementById('modalMeetingLink');
+        link.href = course.meeting;
+        link.textContent = 'Join Meeting';
+      } else {
+        meetingBlock.style.display = 'none';
+      }
+      // Price
+      document.getElementById('modalCoursePrice').innerHTML = course.purchased ? '<span class="badge badge-success">Purchased</span>' : `<span class="badge badge-price">Price: €${course.price}</span>`;
+      // Progress (if purchased, show dummy progress)
+      const progress = document.getElementById('modalCourseProgress');
+      if (course.purchased) {
+        progress.style.display = '';
+        progress.innerHTML = `<div class='progress-bar-outer'><div class='progress-bar-inner' style='width: 60%; background: var(--gradient2);'></div></div><div class='progress-bar-label'>60% Complete</div>`;
+      } else {
+        progress.style.display = 'none';
+      }
+      // Buy button or purchased label
+      const buyBtn = document.getElementById('modalBuyBtn');
+      const purchasedLabel = document.getElementById('modalPurchasedLabel');
+      if (!course.purchased) {
+        buyBtn.style.display = '';
+        buyBtn.onclick = function() {
+          course.purchased = true;
+          showNotification('Course purchased!','bi-check-circle');
+          closeCourseModal();
+          renderCoursesGrid();
+          renderOverallCoursesGrid();
+        };
+        purchasedLabel.style.display = 'none';
+      } else {
+        buyBtn.style.display = 'none';
+        purchasedLabel.style.display = '';
+      }
+      document.getElementById('courseModalBg').style.display = '';
+      setTimeout(() => {
+        document.getElementById('courseModal').style.transform = 'scale(1)';
+        document.getElementById('courseModal').style.opacity = '1';
+      }, 10);
+    }
+    function closeCourseModal() {
+      const modal = document.getElementById('courseModal');
+      modal.style.transform = 'scale(0.92)';
+      modal.style.opacity = '0';
+      setTimeout(() => {
+        document.getElementById('courseModalBg').style.display = 'none';
+        modal.style.transform = '';
+        modal.style.opacity = '';
+      }, 220);
+    }
+    document.getElementById('closeCourseModal').onclick = closeCourseModal;
+    document.getElementById('courseModalBg').onclick = function(e) {
+      if (e.target === this) closeCourseModal();
+    };
+    // --- Dummy Data ---
+    const userData = {
+      name: "Alex Martin",
+      email: "alex.martin@frenchpro.com",
+      phone: "+91 9876543210",
+      lang: "en",
+      profilePic: "https://randomuser.me/api/portraits/men/32.jpg",
+      status: "Beginner French – Month 3 of 6"
+    };
+    const notesData = [
+      {date:"2025-09-15", topic:"Basic Greetings", files:[{type:"pdf",name:"Greetings.pdf"},{type:"video",name:"Greetings.mp4"}]},
+      {date:"2025-09-16", topic:"Numbers & Counting", files:[{type:"pdf",name:"Numbers.pdf"},{type:"doc",name:"Counting.docx"}]},
+      {date:"2025-09-17", topic:"Common Phrases", files:[{type:"pdf",name:"Phrases.pdf"}]}
+    ];
+    const messagesData = [
+      {sender:"Trainer Marie", avatar:"https://randomuser.me/api/portraits/women/44.jpg", text:"Bonjour! Your next class is tomorrow at 6pm.", time:"2h ago"},
+      {sender:"Admin", avatar:"https://randomuser.me/api/portraits/men/12.jpg", text:"Payment received for Premium Plan.", time:"1d ago"},
+      {sender:"Trainer Jean", avatar:"https://randomuser.me/api/portraits/men/45.jpg", text:"Weekly test will be open on Sunday.", time:"3d ago"}
+    ];
+    // --- Section Navigation ---
+    const sections = [
+      "dashboard","courses","payments","classes","tests","notes","messages","profile"
+    ];
+    document.querySelectorAll('.sidebar a').forEach(link=>{
+      link.onclick = function(){
+        document.querySelectorAll('.sidebar a').forEach(l=>l.classList.remove('active'));
+        this.classList.add('active');
+        sections.forEach(sec=>{
+          document.getElementById(sec+"Section").style.display = "none";
+        });
+        const sec = this.getAttribute('data-section');
+        document.getElementById(sec+"Section").style.display = "";
+        document.getElementById('sectionTitle').textContent = this.innerText.trim();
+        window.scrollTo({top:0,behavior:'smooth'});
+      }
+    });
+    // --- Sidebar Toggle ---
+    document.getElementById('sidebarToggle').onclick = function(e){
+      e.stopPropagation();
+      const sidebar = document.getElementById('sidebar');
+      sidebar.classList.toggle('collapsed');
+      document.getElementById('mainContent').classList.toggle('sidebar-collapsed');
+      this.querySelector('i').className = sidebar.classList.contains('collapsed') ? 'bi bi-chevron-double-right' : 'bi bi-chevron-double-left';
+    }
+    // --- Animated Progress Bars ---
+    function animateProgressBars() {
+      setTimeout(()=>{
+        document.getElementById('course1Progress').style.width = "60%";
+        document.getElementById('course2Progress').style.width = "35%";
+        document.getElementById('course1Label').textContent = "60%";
+        document.getElementById('course2Label').textContent = "35%";
+      }, 400);
+    }
+    // --- Calendar UI ---
+    function renderCalendar() {
+      const calendar = document.getElementById('calendar');
+      const today = new Date();
+      const start = new Date(today.getFullYear(), today.getMonth(), 1);
+      const days = [];
+      for(let i=0;i<7;i++) days.push(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][i]);
+      for(let i=1;i<=31;i++) {
+        const d = new Date(today.getFullYear(), today.getMonth(), i);
+        if(d.getMonth()!==today.getMonth()) break;
+        days.push(i);
+      }
+      calendar.innerHTML = "";
+      days.forEach((d,idx)=>{
+        let cls = "calendar-day";
+        if(typeof d === "number") {
+          if(d === today.getDate()) cls += " today";
+          if(d === today.getDate()+1 || d === today.getDate()+2) cls += " upcoming";
+          if([today.getDate()+1, today.getDate()+3].includes(d)) cls += " event";
+        }
+        calendar.innerHTML += `<div class="${cls}">${d}</div>`;
+      });
+    }
+    // --- Score Chart (Canvas) ---
+    function drawScoreChart() {
+      const ctx = document.getElementById('scoreChart').getContext('2d');
+      ctx.clearRect(0,0,420,120);
+      const scores = [70, 80, 85, 90, 88, 84, 92];
+      ctx.strokeStyle = "#2563eb";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      for(let i=0;i<scores.length;i++) {
+        const x = 40 + i*55;
+        const y = 110 - (scores[i]-60)*2;
+        if(i===0) ctx.moveTo(x,y);
+        else ctx.lineTo(x,y);
+        // Dot
+        ctx.fillStyle = "#22c55e";
+        ctx.beginPath();
+        ctx.arc(x,y,5,0,2*Math.PI);
+        ctx.fill();
+      }
+      ctx.stroke();
+      // X labels
+      ctx.font = "bold 13px Inter";
+      ctx.fillStyle = "#6b7280";
+      ["W1","W2","W3","W4","W5","W6","W7"].forEach((w,i)=>{
+        ctx.fillText(w, 32+i*55, 118);
+      });
+      // Y labels
+      ctx.font = "12px Inter";
+      ctx.fillStyle = "#94a3b8";
+      [60,70,80,90,100].forEach((v,i)=>{
+        ctx.fillText(v+"%", 4, 110-(v-60)*2+4);
+      });
+    }
+    // --- Notes Accordion ---
+    function renderNotesAccordion() {
+      const acc = document.getElementById('notesAccordion');
+      acc.innerHTML = "";
+      notesData.forEach((note,idx)=>{
+        let files = note.files.map(f=>{
+          let icon = f.type==="pdf"?"bi-file-earmark-pdf":f.type==="video"?"bi-file-earmark-play":f.type==="doc"?"bi-file-earmark-word":"bi-file-earmark";
+          return `<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <i class="bi ${icon}" style="font-size:1.2rem;color:var(--primary);"></i>
+            <span>${f.name}</span>
+            <button class="btn btn-icon" onclick="showNotification('Downloading ${f.name}')"><i class="bi bi-download"></i></button>
+          </div>`;
+        }).join('');
+        acc.innerHTML += `
+        <div class="accordion-item${idx===0?' active':''}">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <span>${note.date} – ${note.topic}</span>
+            <i class="bi bi-chevron-down"></i>
+          </div>
+          <div class="accordion-content">${files}</div>
+        </div>`;
+      });
+    }
+    function toggleAccordion(header) {
+      const item = header.parentElement;
+      const acc = item.parentElement;
+      acc.querySelectorAll('.accordion-item').forEach(i=>{
+        if(i!==item) {
+          i.classList.remove('active');
+        }
+      });
+      item.classList.toggle('active');
+    }
+    // --- Inbox Messages ---
+    function renderInbox() {
+      const inbox = document.getElementById('inbox');
+      inbox.innerHTML = "";
+      messagesData.forEach(msg=>{
+        inbox.innerHTML += `
+        <div class="inbox-message">
+          <img src="${msg.avatar}" class="avatar">
+          <div class="msg-content">
+            <div class="msg-sender">${msg.sender}</div>
+            <div class="msg-text">${msg.text}</div>
+            <div class="msg-time">${msg.time}</div>
+          </div>
+        </div>`;
+      });
+    }
+    // --- Notification Panel ---
+    function showNotification(msg, icon="bi-info-circle") {
+      const panel = document.getElementById('notificationPanel');
+      const div = document.createElement('div');
+      div.className = "notification";
+      div.innerHTML = `<i class="bi ${icon}"></i> ${msg}`;
+      panel.appendChild(div);
+      setTimeout(()=>{div.style.opacity=0;div.style.transform='translateY(40px)';}, 2200);
+      setTimeout(()=>{panel.removeChild(div);}, 2600);
+    }
+    // --- Profile Form ---
+    document.getElementById('profileForm').onsubmit = function(e){
+      e.preventDefault();
+  userData.name = document.getElementById('nameInput').value;
+  userData.email = document.getElementById('emailInput').value;
+  userData.phone = document.getElementById('phoneInput').value;
+  userData.lang = document.getElementById('langInput').value;
+  showNotification("Account details updated!","bi-check-circle");
+  document.getElementById('profileName').textContent = userData.name;
+  document.getElementById('profileStatus').textContent = userData.status;
+  document.getElementById('profilePic').src = userData.profilePic;
+    }
+    document.getElementById('profilePicInput').onchange = function(e){
+      const file = e.target.files[0];
+      if(file) {
+        const reader = new FileReader();
+        reader.onload = function(ev){
+          document.getElementById('profilePicEdit').src = ev.target.result;
+          document.getElementById('profilePic').src = ev.target.result;
+          userData.profilePic = ev.target.result;
+        }
+        reader.readAsDataURL(file);
+      }
+    }
+    // --- Login Modal & Session ---
+    function showLogin() {
+      document.getElementById('loginModal').style.display = "";
+      document.body.style.overflow = "hidden";
+    }
+    function hideLogin() {
+      document.getElementById('loginModal').style.display = "none";
+      document.body.style.overflow = "";
+    }
+    function showTimeout() {
+      document.getElementById('timeoutPopup').style.display = "";
+      document.body.style.overflow = "hidden";
+    }
+    function hideTimeout() {
+      document.getElementById('timeoutPopup').style.display = "none";
+      document.body.style.overflow = "";
+    }
+    function logout() {
+      localStorage.removeItem('studentLoggedIn');
+      location.reload();
+    }
+    // --- Login Logic (Mock) ---
+    let loginStep = 1;
+    document.getElementById('loginBtn').onclick = function(){
+      const email = document.getElementById('loginEmail').value.trim();
+      const pass = document.getElementById('loginPassword').value.trim();
+      const otp = document.getElementById('loginOTP').value.trim();
+      const msg = document.getElementById('loginMsg');
+      if(loginStep===1) {
+        if(email==="student@frenchpro.com" && pass==="french123") {
+          msg.textContent = "OTP sent to your email!";
+          document.getElementById('loginOTP').style.display = "";
+          loginStep = 2;
+        } else {
+          msg.textContent = "Invalid email or password.";
+        }
+      } else if(loginStep===2) {
+        if(otp==="123456") {
+          localStorage.setItem('studentLoggedIn','yes');
+          hideLogin();
+          startSessionTimer();
+          msg.textContent = "";
+        } else {
+          msg.textContent = "Invalid OTP.";
+        }
+      }
+    }
+    // --- Session Timeout Logic ---
+    let sessionTimer = null;
+    function startSessionTimer() {
+      if(sessionTimer) clearTimeout(sessionTimer);
+      sessionTimer = setTimeout(()=>{
+        showTimeout();
+      }, 1000*60*30); // 30 min
+    }
+    // --- On Load: Auth Check, Render UI ---
+    function initDashboard() {
+      renderCoursesGrid();
+      renderOverallCoursesGrid();
+      // Dropdown logic
+      const dropdown = document.getElementById('coursesDropdown');
+      dropdown.onchange = function() {
+        if (this.value === 'my') {
+          document.getElementById('coursesGrid').style.display = '';
+          document.getElementById('overallCoursesGrid').style.display = 'none';
+        } else {
+          document.getElementById('coursesGrid').style.display = 'none';
+          document.getElementById('overallCoursesGrid').style.display = '';
+        }
+      };
+      // Default to My Courses
+      document.getElementById('coursesGrid').style.display = '';
+      document.getElementById('overallCoursesGrid').style.display = 'none';
+      // Auth
+      if(localStorage.getItem('studentLoggedIn')!=='yes') {
+        showLogin();
+      } else {
+        hideLogin();
+        startSessionTimer();
+      }
+      // Profile
+  document.getElementById('profileName').textContent = userData.name;
+  document.getElementById('profileStatus').textContent = userData.status;
+  document.getElementById('profilePic').src = userData.profilePic;
+  document.getElementById('profilePicEdit').src = userData.profilePic;
+  document.getElementById('nameInput').value = userData.name;
+  document.getElementById('emailInput').value = userData.email;
+  document.getElementById('phoneInput').value = userData.phone;
+  document.getElementById('langInput').value = userData.lang;
+      // Progress Bars
+      animateProgressBars();
+      // Calendar
+      renderCalendar();
+      // Score Chart
+      drawScoreChart();
+      // Notes
+      renderNotesAccordion();
+      // Inbox
+      renderInbox();
+    }
+    // --- Responsive Sidebar (Mobile) ---
+    if(window.innerWidth<700) {
+      document.getElementById('sidebar').onclick = function(){
+        this.classList.toggle('open');
+      }
+    }
+    // --- Hide Timeout Popup on Login Again ---
+    document.getElementById('timeoutPopup').onclick = function(e){
+      if(e.target===this) logout();
+    }
+    // --- Run on Load ---
+    window.onload = initDashboard;
+  </script>
+</body>
+</html>
